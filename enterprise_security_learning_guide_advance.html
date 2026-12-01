@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>enterprise_security_learning_guide_advance.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="advanced-enterprise-structure-system---security--authorization-reference-manual">Advanced Enterprise Structure System - Security &amp; Authorization Reference Manual</h1>
+<p>This document provides a highly detailed architectural blueprint, code review, and learning manual for the <strong>Enterprise Structure System</strong>. It serves as an authoritative guide on how identity, organizational contexts, hierarchical roles, attribute-based policy engines, and audit logs are resolved at runtime.</p>
+<hr>
+<h2 id="1-core-architectural-paradigms-design-patterns">1. Core Architectural Paradigms (Design Patterns)</h2>
+<p>Your security architecture avoids ad-hoc validation in favor of five core design patterns:</p>
+<pre class="hljs"><code><div>┌────────────────────────────────────────────────────────────────────────┐
+│                        ARCHITECTURAL LAYER FLOW                        │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+    ┌───────────────────────────────┼───────────────────────────────┐
+    │                               │                               │
+    ▼                               ▼                               ▼
+┌──────────────────────┐        ┌──────────────────────┐        ┌──────────────────────┐
+│  Repository Pattern  │        │  Safe Audit Pattern  │        │ Token Rotation &amp; Hash│
+│  - Decouples Prisma  │        │  - Failure Isolation │        │  - Hashed sessions   │
+│  - Optimizes Joins   │        │  - Non-blocking logs │        │  - SHA-256 tokens    │
+└──────────────────────┘        └──────────────────────┘        └──────────────────────┘
+    │                               │                               │
+    └───────────────────────┬───────┴───────────────────────┬───────┘
+                            │                               │
+                            ▼                               ▼
+                        ┌──────────────────────┐        ┌──────────────────────┐
+                        │ Recursive Traversal  │        │ Declarative Guards   │
+                        │  - Graph resolution  │        │  - Single line checks│
+                        │  - Inheritance path  │        │  - Controller safety │
+                        └──────────────────────┘        └──────────────────────┘
+</div></code></pre>
+<h3 id="11-repository-pattern">1.1 Repository Pattern</h3>
+<ul>
+<li><strong>Purpose</strong>: Decouples query execution from service layer business logic.</li>
+<li><strong>Implementation</strong>: Files like [AuthRepository](file:///d:/projects/2025/enterprisestructure/src/modules/auth/repositories/auth.repository.ts) and [SessionRepository](file:///d:/projects/2025/enterprisestructure/src/modules/auth/repositories/session.repository.ts) encapsulate all database access through Prisma.</li>
+<li><strong>Key Advantage</strong>: Allows optimization of join relationships in a single location (e.g., eager-loading nested roles, permissions, and organizations in <code>findUserForAuthorization</code>), ensuring that the service layer is decoupled from database schema structures.</li>
+</ul>
+<h3 id="12-safe-audit-pattern">1.2 Safe Audit Pattern</h3>
+<ul>
+<li><strong>Purpose</strong>: Ensures system resilience.</li>
+<li><strong>Implementation</strong>: Decoupled try-catch wrappers wrap all database logging calls:<pre class="hljs"><code><div><span class="hljs-keyword">private</span> <span class="hljs-keyword">async</span> <span class="hljs-title function_">safeAudit</span>(<span class="hljs-params"><span class="hljs-attr">payload</span>: <span class="hljs-title class_">AuditPayload</span></span>) {
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">await</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">auditService</span>.<span class="hljs-title function_">log</span>(payload);
+  } <span class="hljs-keyword">catch</span> (error) {
+    <span class="hljs-title class_">ErrorLogger</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">&quot;Audit logging failed&quot;</span>, error);
+  }
+}
+</div></code></pre>
+</li>
+<li><strong>Key Advantage</strong>: If the database experiences a transient connection timeout or audit-table locking issue, the logging failure is caught and logged, preventing the main transaction (such as a user logging in or out) from crashing.</li>
+</ul>
+<h3 id="13-token-rotation--cryptographic-isolation">1.3 Token Rotation &amp; Cryptographic Isolation</h3>
+<ul>
+<li><strong>Purpose</strong>: Secures session tokens and mitigates token hijacking.</li>
+<li><strong>Implementation</strong>:
+<ul>
+<li><strong>Short Access Tokens</strong>: 15-minute access tokens issued for API operations.</li>
+<li><strong>Rotating Refresh Tokens</strong>: 30-day tokens rotated on every renewal request.</li>
+<li><strong>Cryptographic Isolation</strong>: Access and refresh tokens are hashed using SHA-256 via [hashToken](file:///d:/projects/2025/enterprisestructure/src/modules/auth/utils/token-hash.ts) before database storage.</li>
+</ul>
+</li>
+<li><strong>Key Advantage</strong>: If the database is compromised, the stored hashes cannot be reversed back into valid bearer tokens by an attacker. Additionally, rotating refresh tokens limits the utility of intercepted tokens.</li>
+</ul>
+<h3 id="14-recursive-hierarchy-traversal">1.4 Recursive Hierarchy Traversal</h3>
+<ul>
+<li><strong>Purpose</strong>: Resolves inheritance chains without database duplication.</li>
+<li><strong>Implementation</strong>: [RoleHierarchyService](file:///d:/projects/2025/enterprisestructure/src/modules/authorization/services/role-hierarchy.service.ts) recursively resolves permission lists and policy grants up the role hierarchy chain.</li>
+<li><strong>Key Advantage</strong>: Prevents database duplication. New permissions added to lower-level roles are instantly inherited by parent roles without manual role updates.</li>
+</ul>
+<h3 id="15-declarative-multi-tiered-guards">1.5 Declarative Multi-Tiered Guards</h3>
+<ul>
+<li><strong>Purpose</strong>: Simplifies route protection.</li>
+<li><strong>Implementation</strong>: Provides a unified authorization gateway via [authorize.ts](file:///d:/projects/2025/enterprisestructure/src/core/auth/authorize.ts) with three assertion functions: <code>requirePermission</code>, <code>requireAnyPermission</code>, and <code>requireAllPermissions</code>.</li>
+<li><strong>Key Advantage</strong>: Developers can protect routes with a single declarative line, ensuring authorization checks are simple, robust, and readable.</li>
+</ul>
+<hr>
+<h2 id="2-full-module-and-file-catalog">2. Full Module and File Catalog</h2>
+<p>Below is a detailed analysis of the core security modules, services, and repositories in the codebase.</p>
+<pre class="hljs"><code><div>src
+├── core
+│   ├── auth
+│   │   ├── auth-guard.ts          &lt;-- Authentication entry point (JWT verify)
+│   │   ├── authenticated-user.ts  &lt;-- User type representation
+│   │   ├── authorize.ts           &lt;-- API route gateway
+│   │   └── current-user.ts        &lt;-- Core current user type definition
+│   │
+│   └── authorization
+│       ├── permission-guard.ts    &lt;-- Assertion engine (requirePermission)
+│       └── roles.constants.ts     &lt;-- System roles &amp; bypass configurations
+│
+└── modules
+    ├── auth
+    │   ├── repositories
+    │   │   ├── auth.repository.ts     &lt;-- User &amp; tenant query queries
+    │   │   └── session.repository.ts  &lt;-- Session DB operations (rotation/revoke)
+    │   │
+    │   └── services
+    │       ├── auth.service.ts        &lt;-- Authentication workflows (login/refresh)
+    │       └── jwt.service.ts         &lt;-- JWT generation &amp; verification
+    │
+    └── authorization
+        └── services
+            ├── authorization-context.service.ts  &lt;-- Builds runtime user context
+            ├── role-hierarchy.service.ts         &lt;-- Traverses role hierarchy
+            └── policy-engine.service.ts          &lt;-- Evaluates ALLOW/DENY rules
+</div></code></pre>
+<hr>
+<h3 id="21-core-system-files">2.1 Core System Files</h3>
+<h4 id="-auth-guardtsfiledprojects2025enterprisestructuresrccoreauthauth-guardts">📂 [auth-guard.ts](file:///d:/projects/2025/enterprisestructure/src/core/auth/auth-guard.ts)</h4>
+<ul>
+<li><strong>Role</strong>: Handles request authentication.</li>
+<li><strong>API</strong>: <code>authenticate(request: NextRequest)</code></li>
+<li><strong>Logic</strong>:
+<ol>
+<li>Extracts the Bearer token from the <code>Authorization</code> header.</li>
+<li>Calls <code>jwtService.verifyAccessToken(token)</code>.</li>
+<li>Triggers <code>authorizationContextService.build(payload.userId)</code> to load the user's active permissions, roles, and organizations.</li>
+</ol>
+</li>
+<li><strong>Exceptions</strong>: Throws <code>UnauthorizedError</code> if the header is missing, the token is invalid, or the corresponding user no longer exists in the database.</li>
+</ul>
+<h4 id="-authorizetsfiledprojects2025enterprisestructuresrccoreauthauthorizets">📂 [authorize.ts](file:///d:/projects/2025/enterprisestructure/src/core/auth/authorize.ts)</h4>
+<ul>
+<li><strong>Role</strong>: Serves as the API route authorization gateway.</li>
+<li><strong>API</strong>: <code>authorize(request: NextRequest, options: { permission?, anyPermissions?, allPermissions? })</code></li>
+<li><strong>Logic</strong>:
+<ol>
+<li>Authenticates the user via <code>authenticate(request)</code>.</li>
+<li>Runs assertions based on the provided configuration:
+<ul>
+<li>Checks <code>requirePermission(currentUser, option)</code> if <code>permission</code> is defined.</li>
+<li>Checks <code>requireAnyPermission(currentUser, option)</code> if <code>anyPermissions</code> are defined.</li>
+<li>Checks <code>requireAllPermissions(currentUser, option)</code> if <code>allPermissions</code> are defined.</li>
+</ul>
+</li>
+<li>Returns the resolved <code>CurrentUser</code> object.</li>
+</ol>
+</li>
+</ul>
+<h4 id="-permission-guardtsfiledprojects2025enterprisestructuresrccoreauthorizationpermission-guardts">📂 [permission-guard.ts](file:///d:/projects/2025/enterprisestructure/src/core/authorization/permission-guard.ts)</h4>
+<ul>
+<li><strong>Role</strong>: Performs assertion checks on the validated <code>CurrentUser</code> context.</li>
+<li><strong>Logic</strong>:
+<ul>
+<li><strong>Bypass Check</strong>: Evaluates if <code>hasBypassRole(currentUser)</code> is true by checking if the user has a role listed in <code>ADMIN_BYPASS_ROLES</code> (e.g., <code>super_admin</code>). If matched, the checks succeed immediately.</li>
+<li><strong><code>requirePermission</code></strong>: Instantiates a temporary <code>PolicyEngineService</code> instance and evaluates the user's permission grants:<pre class="hljs"><code><div><span class="hljs-keyword">const</span> hasPermission = policyEngine.<span class="hljs-title function_">evaluate</span>(currentUser.<span class="hljs-property">permissionGrants</span>, permission);
+<span class="hljs-keyword">if</span> (!hasPermission) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ForbiddenError</span>(<span class="hljs-string">`Missing permission: <span class="hljs-subst">${permission}</span>`</span>);
+</div></code></pre>
+</li>
+<li><strong><code>requireAnyPermission</code></strong>: Uses <code>.some()</code> to check if the user has at least one of the required permissions.</li>
+<li><strong><code>requireAllPermissions</code></strong>: Uses <code>.every()</code> to verify that the user has all of the required permissions.</li>
+</ul>
+</li>
+</ul>
+<h4 id="-rolesconstantstsfiledprojects2025enterprisestructuresrccoreauthorizationrolesconstantsts">📂 [roles.constants.ts](file:///d:/projects/2025/enterprisestructure/src/core/authorization/roles.constants.ts)</h4>
+<ul>
+<li><strong>Role</strong>: Defines system roles and permissions bypass logic.</li>
+<li><strong>Design</strong>:
+<ul>
+<li>Defines key roles (<code>SUPER_ADMIN</code>, <code>SYSTEM_ADMIN</code>, <code>TENANT_ADMIN</code>, <code>ORGANIZATION_ADMIN</code>) as read-only constants.</li>
+<li>Configures <code>ADMIN_BYPASS_ROLES</code> to grant automatic access bypass for users with the <code>SUPER_ADMIN</code> role.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="22-auth-module-services-and-repositories">2.2 Auth Module Services and Repositories</h3>
+<h4 id="-authservicetsfiledprojects2025enterprisestructuresrcmodulesauthservicesauthservicets">📂 [auth.service.ts](file:///d:/projects/2025/enterprisestructure/src/modules/auth/services/auth.service.ts)</h4>
+<ul>
+<li><strong>Role</strong>: Coordinates authentication workflows.</li>
+<li><strong>Workflows</strong>:
+<ul>
+<li><strong><code>login(email, password, context)</code></strong>:
+<ol>
+<li>Validates user status flags: <code>isActive</code>, <code>isDeleted</code>, <code>isLocked</code>, and <code>accountStatus === ACTIVE</code>.</li>
+<li>Verifies the password using <code>passwordService.verify(password, hash)</code>.</li>
+<li>Generates access and refresh tokens.</li>
+<li>Creates an active database session with geo-IP location data and parsed user-agent details.</li>
+<li>Logs the event to the audit table using <code>safeAudit</code>.</li>
+</ol>
+</li>
+<li><strong><code>refreshToken(token)</code></strong>:
+<ol>
+<li>Verifies the refresh token.</li>
+<li>Hashes the token using SHA-256 and searches the database for a matching active session.</li>
+<li>Generates a new token pair.</li>
+<li>Saves the new refresh token hash to rotate the session and logs the event to the audit table.</li>
+</ol>
+</li>
+<li><strong><code>logout(sessionId)</code></strong>: Sets <code>isActive = false</code> on the session record and records the logout in the audit logs.</li>
+<li><strong><code>logoutAllDevices(userId)</code></strong>: Revokes all active sessions for the user and logs the logout event.</li>
+</ul>
+</li>
+</ul>
+<h4 id="-jwtservicetsfiledprojects2025enterprisestructuresrcmodulesauthservicesjwtservicets">📂 [jwt.service.ts](file:///d:/projects/2025/enterprisestructure/src/modules/auth/services/jwt.service.ts)</h4>
+<ul>
+<li><strong>Role</strong>: Handles JWT signature generation and verification.</li>
+<li><strong>Design</strong>: Uses the lightweight <code>jose</code> library with HS256 HMAC-SHA256 signature validation.</li>
+<li><strong>Configuration</strong>:
+<ul>
+<li><strong>Access Token</strong>: Signed with <code>JWT_ACCESS_SECRET</code>, expires in 15 minutes.</li>
+<li><strong>Refresh Token</strong>: Signed with <code>JWT_REFRESH_SECRET</code>, expires in 30 days.</li>
+</ul>
+</li>
+</ul>
+<h4 id="-sessionrepositorytsfiledprojects2025enterprisestructuresrcmodulesauthrepositoriessessionrepositoryts">📂 [session.repository.ts](file:///d:/projects/2025/enterprisestructure/src/modules/auth/repositories/session.repository.ts)</h4>
+<ul>
+<li><strong>Role</strong>: Handles session-specific database operations.</li>
+<li><strong>Prisma Mapping</strong>:
+<ul>
+<li><code>create(data)</code>: Inserts a new <code>UserSession</code> record.</li>
+<li><code>findByRefreshTokenHash(hash)</code>: Searches for active sessions matching a specific refresh token hash.</li>
+<li><code>revoke(id)</code>: Updates a session status to <code>isActive: false</code> and sets <code>revokedReason: &quot;USER_LOGOUT&quot;</code>.</li>
+<li><code>revokeAllUserSessions(userId)</code>: Batch updates a user's active sessions to <code>isActive: false</code> with <code>revokedReason: &quot;LOGOUT_ALL_DEVICES&quot;</code>.</li>
+<li><code>updateRefreshToken(id, hash)</code>: Updates a session record with a rotated refresh token hash.</li>
+</ul>
+</li>
+</ul>
+<h4 id="-authrepositorytsfiledprojects2025enterprisestructuresrcmodulesauthrepositoriesauthrepositoryts">📂 [auth.repository.ts](file:///d:/projects/2025/enterprisestructure/src/modules/auth/repositories/auth.repository.ts)</h4>
+<ul>
+<li><strong>Role</strong>: Handles user and tenant lookup queries.</li>
+<li><strong>Key Query (<code>findUserForAuthorization</code>)</strong>:
+Executes a single, optimized database fetch to retrieve a user's authorization profile:<pre class="hljs"><code><div><span class="hljs-keyword">return</span> prisma.<span class="hljs-property">user</span>.<span class="hljs-title function_">findUnique</span>({
+  <span class="hljs-attr">where</span>: { <span class="hljs-attr">id</span>: userId },
+  <span class="hljs-attr">include</span>: {
+    <span class="hljs-attr">tenant</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">profile</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">organizationRoles</span>: {
+      <span class="hljs-attr">where</span>: { <span class="hljs-attr">isActive</span>: <span class="hljs-literal">true</span> },
+      <span class="hljs-attr">include</span>: {
+        <span class="hljs-attr">organization</span>: <span class="hljs-literal">true</span>,
+        <span class="hljs-attr">role</span>: {
+          <span class="hljs-attr">include</span>: {
+            <span class="hljs-attr">permissions</span>: {
+              <span class="hljs-attr">include</span>: { <span class="hljs-attr">permission</span>: <span class="hljs-literal">true</span> }
+            }
+          }
+        }
+      }
+    }
+  }
+});
+</div></code></pre>
+This fetches the user's primary/secondary organizations, roles, and directly assigned role permissions in a single transaction.</li>
+</ul>
+<hr>
+<h3 id="23-authorization-module-services">2.3 Authorization Module Services</h3>
+<h4 id="-authorization-contextservicetsfiledprojects2025enterprisestructuresrcmodulesauthorizationservicesauthorization-contextservicets">📂 [authorization-context.service.ts](file:///d:/projects/2025/enterprisestructure/src/modules/authorization/services/authorization-context.service.ts)</h4>
+<ul>
+<li><strong>Role</strong>: Builds the runtime user authorization context.</li>
+<li><strong>Logic</strong>:
+<ol>
+<li>Calls <code>authRepository.findUserForAuthorization(userId)</code>.</li>
+<li>Resolves unique lists of role keys and organization IDs.</li>
+<li>Iterates over the user's active organization roles, invoking <code>RoleHierarchyService</code> to resolve inherited permissions and policy grants:<pre class="hljs"><code><div><span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> orgRole <span class="hljs-keyword">of</span> user.<span class="hljs-property">organizationRoles</span>) {
+  <span class="hljs-keyword">const</span> inheritedPermissions = <span class="hljs-keyword">await</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">hierarchyService</span>.<span class="hljs-title function_">getPermissions</span>(orgRole.<span class="hljs-property">roleId</span>);
+  inheritedPermissions.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">p</span> =&gt;</span> permissionSet.<span class="hljs-title function_">add</span>(p));
+
+  <span class="hljs-keyword">const</span> grants = <span class="hljs-keyword">await</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">hierarchyService</span>.<span class="hljs-title function_">getPermissionGrants</span>(orgRole.<span class="hljs-property">roleId</span>);
+  permissionGrants.<span class="hljs-title function_">push</span>(...grants);
+}
+</div></code></pre>
+</li>
+<li>Returns the populated <code>CurrentUser</code> object.</li>
+</ol>
+</li>
+</ul>
+<h4 id="-role-hierarchyservicetsfiledprojects2025enterprisestructuresrcmodulesauthorizationservicesrole-hierarchyservicets">📂 [role-hierarchy.service.ts](file:///d:/projects/2025/enterprisestructure/src/modules/authorization/services/role-hierarchy.service.ts)</h4>
+<ul>
+<li><strong>Role</strong>: Traverses the role inheritance tree.</li>
+<li><strong>Logic</strong>:
+<ul>
+<li>Provides two entry points: <code>getPermissions(roleId)</code> and <code>getPermissionGrants(roleId)</code>.</li>
+<li>Utilizes a deep first traversal strategy. It tracks visited nodes in a local <code>visited</code> set to prevent infinite loops in cyclic role definitions:<pre class="hljs"><code><div><span class="hljs-keyword">private</span> <span class="hljs-keyword">async</span> <span class="hljs-title function_">walkRole</span>(<span class="hljs-params"><span class="hljs-attr">roleId</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">permissions</span>: <span class="hljs-title class_">Set</span>&lt;<span class="hljs-built_in">string</span>&gt;, <span class="hljs-attr">visited</span>: <span class="hljs-title class_">Set</span>&lt;<span class="hljs-built_in">string</span>&gt;</span>) {
+  <span class="hljs-keyword">if</span> (visited.<span class="hljs-title function_">has</span>(roleId)) <span class="hljs-keyword">return</span>;
+  visited.<span class="hljs-title function_">add</span>(roleId);
+  <span class="hljs-keyword">const</span> role = <span class="hljs-keyword">await</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">repo</span>.<span class="hljs-title function_">findRoleWithPermissions</span>(roleId);
+  <span class="hljs-keyword">if</span> (!role) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> rp <span class="hljs-keyword">of</span> role.<span class="hljs-property">permissions</span>) {
+    permissions.<span class="hljs-title function_">add</span>(rp.<span class="hljs-property">permission</span>.<span class="hljs-property">permissionKey</span>);
+  }
+
+  <span class="hljs-keyword">if</span> (role.<span class="hljs-property">inheritsFromId</span>) {
+    <span class="hljs-keyword">await</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">walkRole</span>(role.<span class="hljs-property">inheritsFromId</span>, permissions, visited);
+  }
+}
+</div></code></pre>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="-policy-engineservicetsfiledprojects2025enterprisestructuresrcmodulesauthorizationservicespolicy-engineservicets">📂 [policy-engine.service.ts](file:///d:/projects/2025/enterprisestructure/src/modules/authorization/services/policy-engine.service.ts)</h4>
+<ul>
+<li><strong>Role</strong>: Evaluates runtime access policies.</li>
+<li><strong>Logic</strong>:
+<ol>
+<li>Filters the user's permission grants for the target permission.</li>
+<li>Checks for an active <code>DENY</code> override. If a matching rule evaluates to <code>DENY</code> and its conditions match the current context, access is blocked.</li>
+<li>Checks for an active <code>ALLOW</code> grant. If a matching rule evaluates to <code>ALLOW</code> and its conditions match the current context, access is permitted.</li>
+<li>Evaluates conditions against attributes like <code>organizationId</code>, <code>regionId</code>, <code>zoneId</code>, <code>woredaId</code>, and resource ownership (<code>ownerOnly</code>).</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2 id="3-request-response-logic--execution-trace">3. Request-Response Logic &amp; Execution Trace</h2>
+<p>The sequence diagram below shows how the system processes a request to a protected API endpoint (e.g., <code>PUT /api/tags/456</code>):</p>
+<pre><code class="language-mermaid"><div class="mermaid">sequenceDiagram
+    autonumber
+    actor Client
+    participant AG as Auth Guard (auth-guard.ts)
+    participant ACS as Auth Context Service
+    participant RHS as Role Hierarchy Service
+    participant PE as Policy Engine
+    participant DB as Postgres Database
+    participant ASR as Audit Service
+
+    Client->>AG: PUT /api/tags/456 (Authorization: Bearer <Access_Token>)
+    activate AG
+    AG->>AG: Verify Access Token signature and expiration
+    Note right of AG: Token Decrypted:<br/>{ userId: "user-123", tenantId: "tenant-abc" }
+    
+    AG->>ACS: build("user-123")
+    activate ACS
+    ACS->>DB: Query user, tenant, profile, and organization roles
+    DB-->>ACS: Return user data record
+    
+    loop For each UserOrganizationRole
+        ACS->>RHS: getPermissionGrants("role-mgr")
+        activate RHS
+        RHS->>DB: Fetch Role + permissions (traverse inheritsFromId)
+        DB-->>RHS: Return role records
+        Note over RHS: Recursively resolves hierarchy:<br/>Manager inherits Supervisor,<br/>Supervisor inherits Inspector
+        RHS-->>ACS: Return resolved PermissionGrants[]
+        deactivate RHS
+    end
+    ACS-->>AG: Return CurrentUser object
+    deactivate ACS
+
+    Note over AG: authorize(request, { permission: "tag.update" })
+    AG->>PE: evaluate(grants, "tag.update", context)
+    activate PE
+    Note over PE: Context contains:<br/>{ userId: "user-123", organizationId: "org-north", regionId: "region-1" }
+    PE->>PE: Check for matching DENY rules
+    PE->>PE: Check for matching ALLOW rules
+    PE-->>AG: Return validation result (true/false)
+    deactivate PE
+
+    alt validation result is false
+        AG-->>Client: Throw ForbiddenError (403)
+    else validation result is true
+        AG->>ASR: safeAudit(log SUCCESS)
+        activate ASR
+        ASR->>DB: Write AuthorizationAudit record
+        deactivate ASR
+        AG-->>Client: Proceed to Controller Route Handler (200 OK)
+    end
+    deactivate AG
+</div></code></pre>
+<hr>
+<h2 id="4-threat-mitigation-analysis">4. Threat Mitigation Analysis</h2>
+<p>This architecture mitigates several common enterprise security risks:</p>
+<h3 id="41-brute-force-attacks">4.1 Brute Force Attacks</h3>
+<ul>
+<li><strong>Vulnerability</strong>: Attackers guessing passwords using dictionary attacks.</li>
+<li><strong>Mitigation</strong>: The <code>User</code> table contains attributes to track failed login attempts:
+<ul>
+<li><code>failedLoginAttempts</code>: Increments on failed login attempts.</li>
+<li><code>isLocked</code> &amp; <code>lockedUntil</code>: Temporarily locks accounts when a threshold of failed attempts is reached.</li>
+<li><code>accountStatus</code>: Can be updated to <code>LOCKED</code> or <code>SUSPENDED</code> by administrators to disable compromised accounts.</li>
+</ul>
+</li>
+</ul>
+<h3 id="42-multi-tenant-crosstalk">4.2 Multi-Tenant Crosstalk</h3>
+<ul>
+<li><strong>Vulnerability</strong>: An authorized user in Tenant A attempting to access data belonging to Tenant B by guessing entity IDs (Insecure Direct Object Reference - IDOR).</li>
+<li><strong>Mitigation</strong>:
+<ul>
+<li>All queries filter by the user's validated <code>tenantId</code>.</li>
+<li>The database schema enforces data partitioning by foreign keys linked to the <code>Tenant</code> model.</li>
+<li>The <code>tenantId</code> is signed within the verified JWT payload, preventing users from tampering with tenant identifiers.</li>
+</ul>
+</li>
+</ul>
+<h3 id="43-privilege-escalation">4.3 Privilege Escalation</h3>
+<ul>
+<li><strong>Vulnerability</strong>: A standard user attempting to bypass guards or assign themselves administrative roles.</li>
+<li><strong>Mitigation</strong>:
+<ul>
+<li>The <code>RoleHierarchyService</code> resolves roles on-demand, preventing users from modifying active permissions within their local session.</li>
+<li>Bypass rules are locked to verified role keys (e.g., <code>SUPER_ADMIN</code>).</li>
+<li>The ternary <code>UserOrganizationRole</code> table requires permissions check for both user and organization updates.</li>
+</ul>
+</li>
+</ul>
+<h3 id="44-session-hijacking--token-replay">4.4 Session Hijacking &amp; Token Replay</h3>
+<ul>
+<li><strong>Vulnerability</strong>: Attackers intercepting access or refresh tokens to bypass authentication.</li>
+<li><strong>Mitigation</strong>:
+<ul>
+<li><strong>Token Rotation</strong>: Refresh tokens are rotated on every reuse request. The old token is invalidated immediately.</li>
+<li><strong>Cryptographic Hashing</strong>: Sessions store SHA-256 hashes of tokens, preventing database compromises from exposing active credentials.</li>
+<li><strong>Session Revocation</strong>: API support for <code>logout</code> and <code>logoutAllDevices</code> allows users to terminate active sessions across all devices.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="5-preparing-for-step-28-organizational-scope--hierarchy-scopes">5. Preparing for Step 28: Organizational Scope &amp; Hierarchy Scopes</h2>
+<p>The next milestone is <strong>Step 28 - Organization Scope Authorization</strong>, which restricts user permissions based on their location in the organizational hierarchy.</p>
+<h3 id="51-the-scoping-strategy">5.1 The Scoping Strategy</h3>
+<p>When checking a permission (e.g., <code>tag.read</code>), the system must also evaluate <em>where</em> the action is occurring based on the user's organization scope:</p>
+<pre class="hljs"><code><div>                      GLOBAL (System Admin)
+                         │
+                      TENANT (Tenant Admin)
+                         │
+             ┌───────────┴───────────┐
+             ▼                       ▼
+      ORGANIZATION              DESCENDANT
+     (Assigned Unit)       (Assigned + Children)
+             │                       │
+             └───────────┬───────────┘
+                         ▼
+                       SELF
+                  (Creator Only)
+</div></code></pre>
+<h3 id="52-implementing-organization-scopes">5.2 Implementing Organization Scopes</h3>
+<p>To implement organization-scoped access control:</p>
+<ol>
+<li><strong>Define Organization Tree Paths</strong>:
+The <code>Organization</code> table stores a materialized path in <code>hierarchyPath</code> (e.g., <code>/HQ/RegionNorth/Zone1</code>). This allows you to query child units using prefix matches:<pre class="hljs"><code><div><span class="hljs-comment">-- Query matching the organization and all its descendant units</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> &quot;Organization&quot;
+<span class="hljs-keyword">WHERE</span> &quot;hierarchyPath&quot; <span class="hljs-keyword">LIKE</span> <span class="hljs-string">&#x27;/HQ/RegionNorth%&#x27;</span>;
+</div></code></pre>
+</li>
+<li><strong>Map the Scope Types</strong>:
+Use the <code>ScopeType</code> enum to determine which filter to apply to database queries:<pre class="hljs"><code><div><span class="hljs-keyword">switch</span> (scopeType) {
+  <span class="hljs-keyword">case</span> <span class="hljs-title class_">ScopeType</span>.<span class="hljs-property">GLOBAL</span>:
+    <span class="hljs-comment">// No filters applied</span>
+    <span class="hljs-keyword">break</span>;
+  <span class="hljs-keyword">case</span> <span class="hljs-title class_">ScopeType</span>.<span class="hljs-property">TENANT</span>:
+    query.<span class="hljs-title function_">where</span>({ tenantId });
+    <span class="hljs-keyword">break</span>;
+  <span class="hljs-keyword">case</span> <span class="hljs-title class_">ScopeType</span>.<span class="hljs-property">ORGANIZATION</span>:
+    query.<span class="hljs-title function_">where</span>({ organizationId });
+    <span class="hljs-keyword">break</span>;
+  <span class="hljs-keyword">case</span> <span class="hljs-title class_">ScopeType</span>.<span class="hljs-property">DESCENDANT</span>:
+    query.<span class="hljs-title function_">where</span>({
+      <span class="hljs-attr">organization</span>: {
+        <span class="hljs-attr">hierarchyPath</span>: { <span class="hljs-attr">startsWith</span>: userAssignedOrgPath }
+      }
+    });
+    <span class="hljs-keyword">break</span>;
+  <span class="hljs-keyword">case</span> <span class="hljs-title class_">ScopeType</span>.<span class="hljs-property">SELF</span>:
+    query.<span class="hljs-title function_">where</span>({ <span class="hljs-attr">createdBy</span>: userId });
+    <span class="hljs-keyword">break</span>;
+}
+</div></code></pre>
+</li>
+</ol>
+<p>This architecture ensures the application remains secure, performant, and audit-compliant as it scales.</p>
+
+</body>
+</html>

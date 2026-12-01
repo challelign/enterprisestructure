@@ -14,6 +14,10 @@ pnpm dev
 bun dev
 ```
 
+pnpm build
+
+npm install -D prisma@latest @prisma/client@latest
+
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
@@ -48,11 +52,21 @@ npx prisma generate
 ## Run Migrations
 
 npx prisma migrate dev --name initial_enterprise_schema
+
+## if neeeded, and the above migration is not working then run this
+
+npx prisma migrate reset // this will delete all the data
+
+## then run again this
+
+npx prisma migrate dev --name initial_enterprise_schema // this will create migrations with name and migration.sql file
+
+## To Seed All the seed file from Prisma folder inside seed
+
 npx prisma db seed
 
-
 Tenant
- ├── Federal Organization
- ├── Region Organization
- ├── Zone Organization
- ├── Woreda Organization
+├── Federal Organization
+├── Region Organization
+├── Zone Organization
+├── Woreda Organization

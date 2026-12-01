@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DOC.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<p>Since we're building an enterprise system and already chose:</p>
+<p>✓ Shared Database
+✓ Global Unique Email
+✓ User belongs to one Tenant</p>
+<p>organizationRoles
+-&gt; role
+-&gt; organization</p>
+<p>Completed
+Module 1 — Core Infrastructure
+✓ Prisma
+✓ PostgreSQL
+✓ Repository Pattern
+✓ Unit Of Work (foundation)
+✓ Error Handling
+✓ API Response Wrapper
+✓ Logging</p>
+<p>Module 2 — Auth
+✓ Login
+✓ Refresh Token
+✓ Logout
+✓ Logout All Devices
+✓ Password Hashing
+✓ JWT
+✓ Session Management
+✓ Device Tracking
+✓ Geo Tracking</p>
+<p>Module 3 — Audit
+✓ AuthorizationAudit Table
+✓ Audit Repository
+✓ Audit Service
+✓ SafeAudit Helper
+✓ Login Audit
+✓ Failed Login Audit
+✓ Refresh Audit
+✓ Logout Audit
+✓ Logout All Audit</p>
+<p>STEP 23
+Authorization Foundation
+User
+↓
+UserOrganizationRole
+↓
+Role
+↓
+RolePermission
+↓
+Permission
+Example:</p>
+<p>John</p>
+<p>Role:
+RegionAdmin</p>
+<p>Permissions:
+tag.read
+tag.create
+tag.update</p>
+<h1 id="create-authorization-context-builder">Create Authorization Context Builder</h1>
+<p>src/modules/authorization/services/authorization-context.service.ts
+For a user:Abebe
+{
+&quot;userId&quot;: &quot;123&quot;,
+&quot;tenantId&quot;: &quot;456&quot;,
+&quot;email&quot;: &quot;abebe@test.com&quot;,
+&quot;roles&quot;: [
+&quot;SUPER_ADMIN&quot;,
+&quot;REGION_ADMIN&quot;
+],
+&quot;organizations&quot;: [
+&quot;org1&quot;,
+&quot;org2&quot;
+],
+&quot;permissions&quot;: [
+&quot;tag.read&quot;,
+&quot;tag.create&quot;,
+&quot;tag.update&quot;,
+&quot;user.manage&quot;
+]
+}</p>
+<p>Folder Structure After Step 23.4
+src
+├── core
+│ └── auth
+│ └── authenticated-user.ts</p>
+<p>├── modules
+│ ├── auth
+│ │ ├── repositories
+│ │ │ └── auth.repository.ts
+│ │ └── types
+│ │ └── jwt-payload.ts
+│ │
+│ └── authorization
+│ └── services
+│ └── authorization-context.service.ts</p>
+<p>STEP 23.5 — JWT Authentication Middleware</p>
+<p>Incoming Request
+↓
+Extract JWT
+↓
+Verify JWT
+↓
+Load Authorization Context
+↓
+Attach Current User
+↓
+Controller</p>
+<p>After this step, every protected endpoint can access:</p>
+<p>currentUser.userId
+currentUser.tenantId
+currentUser.roles
+currentUser.permissions
+currentUser.organizations</p>
+<p>Folder Structure</p>
+<p>Create:</p>
+<p>src
+├── core
+│ └── auth
+│ ├── authenticated-user.ts
+│ ├── current-user.ts
+│ └── auth-guard.ts
+│
+├── modules
+│ ├── auth
+│ │ └── services
+│ │ └── jwt.service.ts
+│ │
+│ └── authorization
+│ └── services
+│ └── authorization-context.service.ts</p>
+<p>┌─────────────────────┐
+│ API Routes │
+└──────────┬──────────┘
+│
+▼
+┌─────────────────────┐
+│ Auth Guard │
+└──────────┬──────────┘
+│
+▼
+┌─────────────────────┐
+│ Authorization │
+│ Context Service │
+└──────────┬──────────┘
+│
+▼
+┌─────────────────────┐
+│ Auth Repository │
+└──────────┬──────────┘
+│
+▼
+┌─────────────────────┐
+│ Prisma │
+└─────────────────────┘</p>
+<p>Here is a breakdown of the three permission guard functions provided in your code:</p>
+<h3 id="1-requirepermission">1. <code>requirePermission</code></h3>
+<p>This function is used to enforce that the current user has a <strong>single specific permission</strong>.</p>
+<ul>
+<li><strong>Logging</strong>: It starts by logging the <code>currentUser.roles</code> and <code>currentUser.permissions</code> to the console, which is helpful for debugging authorization issues.</li>
+<li><strong>Bypass Role Check</strong>: It calls <code>hasBypassRole(currentUser)</code>. If the user has a &quot;bypass role&quot; (e.g., an Admin or Super Admin role that implicitly has all permissions), the function returns immediately, allowing access without checking specific permissions.</li>
+<li><strong>Permission Check</strong>: It checks if the <code>permission</code> string provided is included in the <code>currentUser.permissions</code> array.</li>
+<li><strong>Error Handling</strong>: If the user does not have the required permission (and doesn't have a bypass role), it throws a <code>ForbiddenError</code> indicating exactly which permission was missing.</li>
+</ul>
+<h3 id="2-requireanypermission">2. <code>requireAnyPermission</code></h3>
+<p>This function is used when you want to allow access if the user has <strong>at least one</strong> of a set of permissions.</p>
+<ul>
+<li><strong>Bypass Role Check</strong>: Like the previous function, it first checks if the user has a bypass role and returns early if they do.</li>
+<li><strong>Permission Check</strong>: It takes an array of <code>permissions</code>. It uses the <code>some</code> array method to check if the user has <em>any</em> of the permissions in the provided array. If <code>currentUser.permissions</code> includes at least one of the items in <code>permissions</code>, <code>hasPermission</code> is true.</li>
+<li><strong>Error Handling</strong>: If the user has none of the specified permissions, it throws a generic <code>ForbiddenError</code> stating &quot;Missing required permissions&quot;.</li>
+</ul>
+<h3 id="3-requireallpermissions">3. <code>requireAllPermissions</code></h3>
+<p>This function ensures the user has <strong>every single permission</strong> in a given list.</p>
+<ul>
+<li><strong>Bypass Role Check</strong>: It again allows users with a bypass role to skip the explicit permission checks.</li>
+<li><strong>Permission Check</strong>: It takes an array of <code>permissions</code>. It uses the <code>every</code> array method to verify that <em>all</em> of the permissions in the provided array are present in <code>currentUser.permissions</code>. If even one is missing, <code>hasAllPermissions</code> will evaluate to false.</li>
+<li><strong>Error Handling</strong>: If the user is missing any of the required permissions, it throws a <code>ForbiddenError</code> with the message &quot;Missing required permissions&quot;.</li>
+</ul>
+<h3 id="summary">Summary</h3>
+<p>These three functions provide a robust utility for authorization checks throughout your application:</p>
+<ul>
+<li>Use <code>requirePermission</code> for simple actions (e.g., &quot;can_edit_post&quot;).</li>
+<li>Use <code>requireAnyPermission</code> when multiple roles/permissions overlap (e.g., &quot;can_edit_post&quot; OR &quot;can_manage_all_posts&quot;).</li>
+<li>Use <code>requireAllPermissions</code> for actions that require multiple explicit grants (e.g., &quot;can_edit_post&quot; AND &quot;can_publish_post&quot;).</li>
+</ul>
+<p>STEP 25 — Role Hierarchy Resolver
+SUPER_ADMIN
+↑
+SYSTEM_ADMIN
+↑
+REGIONAL_ADMIN
+↑
+TAG_MANAGER
+↑
+TAG_OPERATOR</p>
+<p>or any hierarchy you create dynamically.</p>
+<p>Why We Need This</p>
+<p>Suppose:</p>
+<h1 id="tag_operator">TAG_OPERATOR</h1>
+<p>Permissions:tag.read</p>
+<h1 id="tag_manager">TAG_MANAGER</h1>
+<p>inherits:TAG_OPERATOR
+and has:
+tag.create
+tag.update
+Expected result:</p>
+<h1 id="ag_manager">AG_MANAGER</h1>
+<p>=
+tag.read (from TAG_OPERATOR)
+tag.create (from TAG_MANAGER)
+tag.update (from TAG_MANAGER)</p>
+<p>without duplicating permissions.</p>
+<h1 id="authorization-flow-super-admin">Authorization Flow Super Admin</h1>
+<p>SUPER_ADMIN
+↓
+Bypass everything</p>
+<p>All Other Roles
+↓
+Permission-Based Authorization</p>
+<h1 id="step-257--seed-role-hierarchy">STEP 25.7 — Seed Role Hierarchy</h1>
+<p>Public User
+↑
+User
+↑
+Auditor
+↑
+Inspector
+↑
+Supervisor
+↑
+Sub Manager
+↑
+Manager
+↑
+Admin
+↑
+Super Admin</p>
+<p>This means:</p>
+<p>Super Admin inherits everything.</p>
+<h1 id="step-26-will-solve-this">STEP 26 Will Solve This</h1>
+<p>Policy Engine introduces:
+ALLOW
+DENY</p>
+<p>rules.</p>
+<p>Example:</p>
+<h1 id="supervisor">Supervisor</h1>
+<p>ALLOW tag.read
+ALLOW tag.update</p>
+<h1 id="manager">Manager</h1>
+<p>inherits Supervisor</p>
+<p>but:</p>
+<p>DENY tag.update</p>
+<p>Final result:</p>
+<h1 id="manager-1">Manager</h1>
+<p>tag.read ✓
+tag.update ✗</p>
+<p>STEP 26.7 — Conditional Policies (ABAC Foundation)</p>
+<p>Currently your Policy Engine only evaluates:</p>
+<p>ALLOW
+DENY</p>
+<p>But your schema already has:</p>
+<p>conditions Json?</p>
+<p>which means we can support:</p>
+<p>{
+&quot;organizationId&quot;: &quot;org-123&quot;
+}</p>
+<p>or</p>
+<p>{
+&quot;ownerOnly&quot;: true
+}</p>
+<p>or</p>
+<p>{
+&quot;regionId&quot;: &quot;amhara&quot;
+}</p>
+<h1 id="right-now-the-simpler-flow-is">Right now the simpler flow is:</h1>
+<p>Request
+↓
+authenticate()
+↓
+authorize()
+↓
+service
+↓
+response</p>
+<p>requirePermission()      → ONE permission
+requireAnyPermission()   → OR
+requireAllPermissions()  → AND</p>
+<p>This is a very important question because many developers add all three methods but don't understand <strong>when to use each one</strong>.</p>
+<p>Think of them like this:</p>
+<pre class="hljs"><code><div>requirePermission()      → ONE permission
+requireAnyPermission()   → OR
+requireAllPermissions()  → AND
+</div></code></pre>
+<hr>
+<h1 id="1-requirepermission-1">1. requirePermission()</h1>
+<p>Use when the endpoint requires exactly one permission.</p>
+<p>Example:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requirePermission</span>(
+  currentUser,
+  <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">ORGANIZATION_READ</span>,
+);
+</div></code></pre>
+<p>Meaning:</p>
+<pre class="hljs"><code><div>Must have:
+organization.read
+</div></code></pre>
+<h3 id="example-route">Example Route</h3>
+<pre class="hljs"><code><div>GET /organizations
+</div></code></pre>
+<p>Permission:</p>
+<pre class="hljs"><code><div>organization.read
+</div></code></pre>
+<p>Only one permission is needed.</p>
+<hr>
+<h1 id="2-requireanypermission-1">2. requireAnyPermission()</h1>
+<p>Use when multiple roles may access the same endpoint through different permissions.</p>
+<p>Think:</p>
+<pre class="hljs"><code><div>A OR B OR C
+</div></code></pre>
+<p>Example:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requireAnyPermission</span>(
+  currentUser,
+  [
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">TAG_READ</span>,
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">TAG_UPDATE</span>,
+  ],
+);
+</div></code></pre>
+<p>Meaning:</p>
+<pre class="hljs"><code><div>tag.read
+OR
+tag.update
+</div></code></pre>
+<p>Either permission is enough.</p>
+<hr>
+<h3 id="real-example">Real Example</h3>
+<p>Open Tag Details</p>
+<pre class="hljs"><code><div>GET /tags/123
+</div></code></pre>
+<p>Who can access?</p>
+<pre class="hljs"><code><div>Inspector
+Supervisor
+Manager
+</div></code></pre>
+<p>Inspector has:</p>
+<pre class="hljs"><code><div>tag.read
+</div></code></pre>
+<p>Manager has:</p>
+<pre class="hljs"><code><div>tag.update
+</div></code></pre>
+<p>You don't care which permission they have.</p>
+<p>You only care that they are authorized somehow.</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requireAnyPermission</span>(
+  currentUser,
+  [
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">TAG_READ</span>,
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">TAG_UPDATE</span>,
+  ],
+);
+</div></code></pre>
+<hr>
+<h1 id="3-requireallpermissions-1">3. requireAllPermissions()</h1>
+<p>Use when the user must have every permission.</p>
+<p>Think:</p>
+<pre class="hljs"><code><div>A AND B AND C
+</div></code></pre>
+<p>Example:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requireAllPermissions</span>(
+  currentUser,
+  [
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">TAG_READ</span>,
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">TAG_UPDATE</span>,
+  ],
+);
+</div></code></pre>
+<p>Meaning:</p>
+<pre class="hljs"><code><div>Must have:
+tag.read
+AND
+tag.update
+</div></code></pre>
+<hr>
+<h3 id="real-example-1">Real Example</h3>
+<p>Edit Tag Screen</p>
+<p>Before editing a tag:</p>
+<pre class="hljs"><code><div>Need to read the tag
+Need to update the tag
+</div></code></pre>
+<p>Require:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requireAllPermissions</span>(
+  currentUser,
+  [
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">TAG_READ</span>,
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">TAG_UPDATE</span>,
+  ],
+);
+</div></code></pre>
+<hr>
+<h1 id="your-digital-tag-system-examples">Your Digital Tag System Examples</h1>
+<hr>
+<h2 id="read-organization">Read Organization</h2>
+<pre class="hljs"><code><div>GET /organizations
+</div></code></pre>
+<p>Use:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requirePermission</span>(
+  currentUser,
+  <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">ORGANIZATION_READ</span>,
+);
+</div></code></pre>
+<p>Because only one permission is required.</p>
+<hr>
+<h2 id="dashboard">Dashboard</h2>
+<p>Users may enter if they have any dashboard permission.</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requireAnyPermission</span>(
+  currentUser,
+  [
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">DASHBOARD_READ</span>,
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">DASHBOARD_ADMIN</span>,
+  ],
+);
+</div></code></pre>
+<p>Meaning:</p>
+<pre class="hljs"><code><div>dashboard.read
+OR
+dashboard.admin
+</div></code></pre>
+<hr>
+<h2 id="assign-user-to-organization">Assign User To Organization</h2>
+<p>This is sensitive.</p>
+<p>Need:</p>
+<pre class="hljs"><code><div>user.update
+AND
+organization.update
+</div></code></pre>
+<p>Use:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requireAllPermissions</span>(
+  currentUser,
+  [
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">USER_UPDATE</span>,
+    <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">ORGANIZATION_UPDATE</span>,
+  ],
+);
+</div></code></pre>
+<hr>
+<h1 id="in-your-project">In Your Project</h1>
+<p>Honestly, for 90% of endpoints you will use:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requirePermission</span>()
+</div></code></pre>
+<p>Example:</p>
+<pre class="hljs"><code><div>GET /tags           -&gt; tag.read
+POST /tags          -&gt; tag.create
+PUT /tags/:id       -&gt; tag.update
+DELETE /tags/:id    -&gt; tag.delete
+
+GET /users          -&gt; user.read
+POST /users         -&gt; user.create
+PUT /users/:id      -&gt; user.update
+DELETE /users/:id   -&gt; user.delete
+</div></code></pre>
+<hr>
+<h1 id="what-i-recommend">What I Recommend</h1>
+<p>For your current phase:</p>
+<p>Keep:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requirePermission</span>()
+</div></code></pre>
+<p>Use occasionally:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requireAnyPermission</span>()
+</div></code></pre>
+<p>for dashboards, reports, search screens.</p>
+<p>Use rarely:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">requireAllPermissions</span>()<span class="hljs-string">``</span><span class="hljs-string">`
+
+for administrative operations such as:
+
+`</span><span class="hljs-string">``</span>text
+<span class="hljs-title class_">Assign</span> <span class="hljs-title class_">Role</span>
+<span class="hljs-title class_">Transfer</span> <span class="hljs-title class_">Organization</span> <span class="hljs-title class_">Ownership</span>
+<span class="hljs-title class_">Approve</span> <span class="hljs-title class_">Workflow</span>
+<span class="hljs-title class_">Manage</span> <span class="hljs-title class_">User</span> <span class="hljs-title class_">Access</span>
+</div></code></pre>
+<p>So in a typical enterprise system:</p>
+<pre class="hljs"><code><div>requirePermission()      → 80%
+requireAnyPermission()   → 15%
+requireAllPermissions()  → 5%
+</div></code></pre>
+<p>That's why I usually implement all three, but most routes end up using the single-permission version.</p>
+
+</body>
+</html>

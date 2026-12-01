@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ExplainingForDatabaseAdvance.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<p>Here is an expanded and more detailed breakdown of your Prisma schema tables, including deeper descriptions, relationship mappings, and concrete examples to help visualize how they work together in practice.</p>
+<h3 id="1-tenant">1. Tenant</h3>
+<p><strong>Description</strong>: The absolute top-level container (root entity) in a multi-tenant system. Every distinct client, company, or isolated workspace using your platform gets its own Tenant record. By associating almost all other records (users, roles, organizations) with a <code>tenantId</code>, you ensure complete data isolation so one client cannot see another client's data.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>Tenant (e.g., &quot;Acme Corp&quot;)
+│ └── Organization (Acme Headquarters, Acme Europe)
+│ └── User (Alice, Bob)
+│ └── Role (Admin, Employee)
+│ └── Permission (view_reports)
+│ └── TenantModule (HR Module Enabled)
+│ └── AuthorizationPolicy (Global Access Rules)
+</div></code></pre>
+<p><strong>Example</strong>: If you sell your software to &quot;Acme Corp&quot; and &quot;Globex Inc&quot;, you create two tenants. When an Acme Corp user logs in, the system filters all queries by <code>tenantId = &quot;acme-123&quot;</code>.</p>
+<hr>
+<h3 id="2-featuremodule">2. FeatureModule</h3>
+<p><strong>Description</strong>: Represents a standalone feature, product, or module within your software platform that you might want to toggle on or off.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>FeatureModule (e.g., &quot;Payroll Module&quot;)
+│ └── TenantModule (Link to Acme Corp)
+</div></code></pre>
+<p><strong>Example</strong>: You have modules for &quot;HR&quot;, &quot;Payroll&quot;, and &quot;Inventory&quot;. You define these three features here.</p>
+<hr>
+<h3 id="3-tenantmodule">3. TenantModule</h3>
+<p><strong>Description</strong>: A junction (mapping) table that connects a <code>Tenant</code> to a <code>FeatureModule</code>. If a record exists here, it means the tenant has subscribed to or enabled that specific module.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>TenantModule
+│ ├── tenant (Tenant: &quot;Acme Corp&quot;)
+│ └── module (FeatureModule: &quot;Payroll Module&quot;)
+</div></code></pre>
+<p><strong>Example</strong>: &quot;Acme Corp&quot; pays for the &quot;HR&quot; and &quot;Payroll&quot; modules, but not &quot;Inventory&quot;. There will be two records in this table for Acme Corp linking them to HR and Payroll.</p>
+<hr>
+<h3 id="4-resourceclaim">4. ResourceClaim</h3>
+<p><strong>Description</strong>: Represents highly specific, dynamic access rights or metadata attached to a generic resource in your system. It doesn't rely on strict database foreign keys (like Prisma relations) for the resource, allowing it to tag anything by its string ID.
+<strong>Relations</strong>: <em>Tracks IDs manually without strict database constraints.</em></p>
+<pre class="hljs"><code><div>ResourceClaim
+</div></code></pre>
+<p><strong>Example</strong>: A specific document (resourceType: &quot;Document&quot;, resourceId: &quot;doc-999&quot;) has a claim (claimType: &quot;Confidentiality&quot;, claimValue: &quot;Top Secret&quot;).</p>
+<hr>
+<h3 id="5-organization">5. Organization</h3>
+<p><strong>Description</strong>: Represents the structural, hierarchical units within a single tenant. It uses a self-referencing relationship (parent/child) to build infinite trees of departments, branches, or regions.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>Organization (e.g., &quot;Acme Europe&quot;)
+│ ├── tenant (Tenant: &quot;Acme Corp&quot;)
+│ ├── parent (Organization: &quot;Acme Global HQ&quot;)
+│ └── children (Organization: &quot;Acme UK&quot;, &quot;Acme France&quot;)
+│ └── userOrganizationRoles (Alice is Admin here)
+</div></code></pre>
+<p><strong>Example</strong>:</p>
+<ul>
+<li>Tenant: &quot;Ministry of Health&quot;
+<ul>
+<li>Organization 1: &quot;Headquarters&quot;</li>
+<li>Organization 2: &quot;Northern Region&quot; (Parent: Headquarters)
+<ul>
+<li>Organization 3: &quot;District Hospital A&quot; (Parent: Northern Region)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="6-user">6. User</h3>
+<p><strong>Description</strong>: The core account entity. Represents a person (or system API) that can log in. It holds authentication secrets (password hash) and account statuses (active, locked, suspended).
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>User (e.g., &quot;abebe@test.com&quot;)
+│ ├── tenant (Tenant: &quot;Ministry of Health&quot;)
+│ └── profile (UserProfile: First Name, Last Name)
+│ └── sessions (UserSession: Active logins)
+│ └── mfaMethods (UserMfaMethod: Google Authenticator)
+│ └── organizationRoles (UserOrganizationRole: Admin in HQ)
+</div></code></pre>
+<p><strong>Example</strong>: &quot;Abebe&quot; is a User. He belongs to the &quot;Ministry of Health&quot; tenant, his account is <code>ACTIVE</code>, and his <code>UserType</code> is <code>INTERNAL</code>.</p>
+<hr>
+<h3 id="7-userprofile">7. UserProfile</h3>
+<p><strong>Description</strong>: An extension of the <code>User</code> table (1-to-1 relationship). It keeps the <code>User</code> table lightweight for authentication, while this table stores all personal, demographic, and display information.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>UserProfile
+│ ├── user (User: &quot;Abebe&quot;)
+</div></code></pre>
+<p><strong>Example</strong>: Stores Abebe's <code>firstName</code> (&quot;Abebe&quot;), <code>dateOfBirth</code>, <code>profilePhotoUrl</code>, and <code>jobTitle</code> (&quot;Senior Inspector&quot;).</p>
+<hr>
+<h3 id="8-usersession">8. UserSession</h3>
+<p><strong>Description</strong>: Tracks every active login session. Useful for security features like &quot;Force logout on all devices&quot; or showing the user their recent login activity.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>UserSession
+│ ├── user (User: &quot;Abebe&quot;)
+</div></code></pre>
+<p><strong>Example</strong>: Abebe logs in from his laptop (Session 1: Chrome on Windows, IP: 192.168.1.1) and later from his phone (Session 2: Safari on iOS).</p>
+<hr>
+<h3 id="9-usermfamethod">9. UserMfaMethod</h3>
+<p><strong>Description</strong>: Stores the configuration for Multi-Factor Authentication (MFA). A user can have multiple backup methods.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>UserMfaMethod
+│ ├── user (User: &quot;Abebe&quot;)
+</div></code></pre>
+<p><strong>Example</strong>: Abebe has two records here: one for his TOTP App (e.g., Google Authenticator secret hash) and one for SMS backup codes.</p>
+<hr>
+<h3 id="10-role">10. Role</h3>
+<p><strong>Description</strong>: A reusable grouping of permissions, or a job title designation. Roles can inherit from other roles to easily build complex permission structures without duplication.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>Role (e.g., &quot;Regional Admin&quot;)
+│ ├── tenant (Tenant)
+│ ├── inheritsFrom (Role: &quot;Basic User&quot;)
+│ └── permissions (RolePermission: Can create users, edit reports)
+│ └── userOrganizationRoles (Assigned to Abebe)
+</div></code></pre>
+<p><strong>Example</strong>: A &quot;Manager&quot; role inherits from the &quot;Employee&quot; role. The Employee role has <code>read</code> permissions, and the Manager role adds <code>approve</code> permissions.</p>
+<hr>
+<h3 id="11-permission">11. Permission</h3>
+<p><strong>Description</strong>: The smallest, most granular unit of access control. It defines exactly what action can be performed on what resource.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>Permission (e.g., &quot;user.create&quot;)
+│ ├── tenant (Tenant)
+│ └── rolePermissions (Linked to &quot;Admin&quot; role)
+</div></code></pre>
+<p><strong>Example</strong>: <code>resource</code> = &quot;report&quot;, <code>action</code> = &quot;delete&quot;. <code>permissionKey</code> = &quot;report.delete&quot;.</p>
+<hr>
+<h3 id="12-rolepermission">12. RolePermission</h3>
+<p><strong>Description</strong>: The junction table connecting a <code>Role</code> to a <code>Permission</code>. It defines if the role is explicitly <code>ALLOW</code>ed or <code>DENY</code>ed that action.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>RolePermission
+│ ├── role (Role: &quot;Manager&quot;)
+│ ├── permission (Permission: &quot;report.delete&quot;)
+</div></code></pre>
+<p><strong>Example</strong>: A record here links the &quot;Manager&quot; role to the &quot;report.delete&quot; permission with an <code>effect</code> of <code>ALLOW</code>.</p>
+<hr>
+<h3 id="13-userorganizationrole">13. UserOrganizationRole</h3>
+<p><strong>Description</strong>: The most critical table for contextual authorization. It links a <code>User</code> to a <code>Role</code>, but specifically <em>within</em> an <code>Organization</code>. This allows dynamic access based on where the user is working.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>UserOrganizationRole
+│ ├── user (User: &quot;Abebe&quot;)
+│ ├── organization (Organization: &quot;Northern Region&quot;)
+│ ├── role (Role: &quot;Regional Admin&quot;)
+</div></code></pre>
+<p><strong>Example</strong>: Abebe works for the Ministry of Health. He is assigned the &quot;Regional Admin&quot; role in the &quot;Northern Region&quot; organization. He can manage users there. However, in the &quot;Southern Region&quot; organization, he might only have a &quot;Guest&quot; role, or no role at all.</p>
+<hr>
+<h3 id="14-userclaim">14. UserClaim</h3>
+<p><strong>Description</strong>: Allows assigning custom, dynamic key-value pairs (attributes) directly to a user, which can optionally be scoped to a specific organization.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>UserClaim
+│ ├── user (User: &quot;Abebe&quot;)
+│ ├── organization (Organization: &quot;Northern Region&quot; - optional)
+</div></code></pre>
+<p><strong>Example</strong>: Abebe is assigned a claim <code>claimType = &quot;SecurityClearance&quot;</code>, <code>claimValue = &quot;Level_3&quot;</code>. Authorization policies can check this claim before allowing access to highly sensitive documents.</p>
+<hr>
+<h3 id="15-authorizationpolicy">15. AuthorizationPolicy</h3>
+<p><strong>Description</strong>: Defines complex, global, or tenant-wide rules that go beyond simple roles. These are Attribute-Based Access Control (ABAC) policies.
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>AuthorizationPolicy
+│ ├── tenant (Tenant)
+</div></code></pre>
+<p><strong>Example</strong>: A policy named &quot;Lockdown After Hours&quot;: <code>resource = &quot;*&quot;, action = &quot;*&quot;, effect = &quot;DENY&quot;, conditions = { &quot;time&quot;: &quot;after 6 PM&quot; }</code>. Even if Abebe is an Admin, this policy might block his actions after hours.</p>
+<hr>
+<h3 id="16-authorizationaudit">16. AuthorizationAudit</h3>
+<p><strong>Description</strong>: A security log table that permanently records when users interact with the authorization system. Crucial for compliance (e.g., SOC2).
+<strong>Relations</strong>:</p>
+<pre class="hljs"><code><div>AuthorizationAudit
+│ ├── user (User: &quot;Abebe&quot;)
+│ ├── organization (Organization: &quot;Northern Region&quot;)
+</div></code></pre>
+<p><strong>Example</strong>: When Abebe tries to delete a report, the system logs a record: <code>actionType = &quot;PERMISSION_CHECK&quot;, granted = false, reason = &quot;Missing report.delete permission&quot;</code>. When another Admin assigns Abebe a new role, an audit log records <code>actionType = &quot;ROLE_ASSIGNED&quot;</code>.</p>
+
+</body>
+</html>

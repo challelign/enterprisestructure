@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Enterprise Structure System.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="enterprise-structure-system---security-foundation-progress">Enterprise Structure System - Security Foundation Progress</h1>
+<h2 id="current-status">Current Status</h2>
+<p>Completed up to:</p>
+<pre class="hljs"><code><div>STEP 27
+</div></code></pre>
+<p>Next starting point:</p>
+<pre class="hljs"><code><div>STEP 28 — Organization Scope Authorization
+</div></code></pre>
+<hr>
+<h1 id="big-picture">Big Picture</h1>
+<p>The security architecture is built in layers.</p>
+<pre class="hljs"><code><div>Request
+ ↓
+Authentication
+ ↓
+Authorization Context
+ ↓
+Role Hierarchy
+ ↓
+Permission Inheritance
+ ↓
+Policy Engine
+ ↓
+Permission Guards
+ ↓
+Audit Logging
+ ↓
+Business Module
+</div></code></pre>
+<hr>
+<h1 id="module-1--authentication">Module 1 — Authentication</h1>
+<h2 id="goal">Goal</h2>
+<p>Identify WHO is making the request.</p>
+<p>Without authentication:</p>
+<pre class="hljs"><code><div>Unknown User
+</div></code></pre>
+<p>After authentication:</p>
+<pre class="hljs"><code><div>User #123
+Tenant #ABC
+</div></code></pre>
+<hr>
+<h2 id="components-built">Components Built</h2>
+<h3 id="jwtservice">JwtService</h3>
+<p>Responsible for:</p>
+<pre class="hljs"><code><div>Generate Access Token
+Generate Refresh Token
+Verify Access Token
+Verify Refresh Token
+</div></code></pre>
+<p>Flow:</p>
+<pre class="hljs"><code><div>Login
+ ↓
+Generate JWT
+ ↓
+Client Stores Token
+ ↓
+Client Sends Token
+ ↓
+Verify Token
+</div></code></pre>
+<hr>
+<h3 id="authservice">AuthService</h3>
+<p>Responsible for:</p>
+<pre class="hljs"><code><div>Login
+Refresh Token
+Logout
+Logout All Devices
+</div></code></pre>
+<p>Flow:</p>
+<pre class="hljs"><code><div>Email + Password
+ ↓
+Validate User
+ ↓
+Validate Password
+ ↓
+Create Session
+ ↓
+Issue Tokens
+</div></code></pre>
+<hr>
+<h3 id="sessionrepository">SessionRepository</h3>
+<p>Responsible for:</p>
+<pre class="hljs"><code><div>Store Sessions
+Update Sessions
+Revoke Sessions
+Revoke All Sessions
+</div></code></pre>
+<p>Purpose:</p>
+<pre class="hljs"><code><div>Track active devices
+Track login history
+Support logout
+Support logout all devices
+</div></code></pre>
+<hr>
+<h1 id="module-2--authorization">Module 2 — Authorization</h1>
+<h2 id="goal-1">Goal</h2>
+<p>Determine WHAT the user can do.</p>
+<p>Authentication answers:</p>
+<pre class="hljs"><code><div>Who are you?
+</div></code></pre>
+<p>Authorization answers:</p>
+<pre class="hljs"><code><div>What are you allowed to do?
+</div></code></pre>
+<hr>
+<h2 id="permission-model">Permission Model</h2>
+<p>Example:</p>
+<pre class="hljs"><code><div>tag.read
+tag.create
+tag.update
+tag.delete
+
+user.read
+user.create
+user.update
+user.delete
+</div></code></pre>
+<hr>
+<h1 id="role-based-access-control-rbac">Role Based Access Control (RBAC)</h1>
+<p>Instead of assigning permissions directly:</p>
+<pre class="hljs"><code><div>User
+ ↓
+Role
+ ↓
+Permissions
+</div></code></pre>
+<p>Example:</p>
+<pre class="hljs"><code><div>Manager
+ ├─ tag.read
+ ├─ tag.create
+ └─ tag.update
+</div></code></pre>
+<hr>
+<h1 id="authorizationcontextservice">AuthorizationContextService</h1>
+<p>Purpose:</p>
+<p>Build complete user authorization information.</p>
+<p>Output:</p>
+<pre class="hljs"><code><div>{
+  userId,
+  tenantId,
+  email,
+
+  roles,
+
+  organizations,
+
+  permissions,
+
+  permissionGrants
+}
+</div></code></pre>
+<p>This becomes:</p>
+<pre class="hljs"><code><div>CurrentUser
+</div></code></pre>
+<p>used everywhere.</p>
+<hr>
+<h1 id="permission-guards">Permission Guards</h1>
+<h2 id="requirepermission">requirePermission()</h2>
+<p>Use when ONE permission is required.</p>
+<p>Example:</p>
+<pre class="hljs"><code><div>organization.read
+</div></code></pre>
+<hr>
+<h2 id="requireanypermission">requireAnyPermission()</h2>
+<p>Use when ANY permission is acceptable.</p>
+<p>Example:</p>
+<pre class="hljs"><code><div>tag.read
+OR
+tag.update
+</div></code></pre>
+<hr>
+<h2 id="requireallpermissions">requireAllPermissions()</h2>
+<p>Use when ALL permissions are required.</p>
+<p>Example:</p>
+<pre class="hljs"><code><div>user.update
+AND
+organization.update
+</div></code></pre>
+<hr>
+<h1 id="role-hierarchy">Role Hierarchy</h1>
+<p>Purpose:</p>
+<p>Higher roles inherit lower roles.</p>
+<p>Hierarchy:</p>
+<pre class="hljs"><code><div>Super Admin
+ ↓
+Admin
+ ↓
+Manager
+ ↓
+Sub Manager
+ ↓
+Supervisor
+ ↓
+Inspector
+ ↓
+Auditor
+ ↓
+User
+ ↓
+Public User
+</div></code></pre>
+<p>Example:</p>
+<pre class="hljs"><code><div>Manager
+</div></code></pre>
+<p>inherits:</p>
+<pre class="hljs"><code><div>Sub Manager
+Supervisor
+Inspector
+Auditor
+User
+Public User
+</div></code></pre>
+<hr>
+<h1 id="permission-inheritance">Permission Inheritance</h1>
+<p>Without inheritance:</p>
+<pre class="hljs"><code><div>Manager
+  only gets Manager permissions
+</div></code></pre>
+<p>With inheritance:</p>
+<pre class="hljs"><code><div>Manager
+  gets Manager permissions
+  gets Sub Manager permissions
+  gets Supervisor permissions
+  gets Inspector permissions
+  gets Auditor permissions
+  gets User permissions
+  gets Public User permissions
+</div></code></pre>
+<hr>
+<h1 id="policy-engine">Policy Engine</h1>
+<p>Most important authorization component.</p>
+<p>Purpose:</p>
+<p>Evaluate permissions.</p>
+<p>Example:</p>
+<pre class="hljs"><code><div>Can user perform:
+tag.create ?
+</div></code></pre>
+<hr>
+<h2 id="permission-effects">Permission Effects</h2>
+<h3 id="allow">ALLOW</h3>
+<pre class="hljs"><code><div>Grant Access
+</div></code></pre>
+<h3 id="deny">DENY</h3>
+<pre class="hljs"><code><div>Block Access
+</div></code></pre>
+<p>Rule:</p>
+<pre class="hljs"><code><div>DENY ALWAYS WINS
+</div></code></pre>
+<p>Example:</p>
+<pre class="hljs"><code><div>Supervisor
+  ALLOW inspection.approve
+
+Manager inherits Supervisor
+
+Manager
+  DENY inspection.approve
+</div></code></pre>
+<p>Result:</p>
+<pre class="hljs"><code><div>DENY
+</div></code></pre>
+<hr>
+<h1 id="permissiongrant">PermissionGrant</h1>
+<p>Represents actual permission evaluation unit.</p>
+<p>Example:</p>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">permissionKey</span>: <span class="hljs-string">&quot;tag.read&quot;</span>,
+
+  <span class="hljs-attr">effect</span>: <span class="hljs-string">&quot;ALLOW&quot;</span>,
+
+  <span class="hljs-attr">roleKey</span>: <span class="hljs-string">&quot;manager&quot;</span>
+}
+</div></code></pre>
+<hr>
+<h1 id="conditional-policies-abac-foundation">Conditional Policies (ABAC Foundation)</h1>
+<p>Policy Engine now supports conditions.</p>
+<p>Examples:</p>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">organizationId</span>: <span class="hljs-string">&quot;ORG-001&quot;</span>
+}
+</div></code></pre>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">regionId</span>: <span class="hljs-string">&quot;AMHARA&quot;</span>
+}
+</div></code></pre>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">ownerOnly</span>: <span class="hljs-literal">true</span>
+}
+</div></code></pre>
+<p>Future capability:</p>
+<pre class="hljs"><code><div>Region Based Access
+Zone Based Access
+Woreda Based Access
+Owner Based Access
+Organization Based Access
+</div></code></pre>
+<hr>
+<h1 id="audit-module">Audit Module</h1>
+<p>Purpose:</p>
+<p>Record every important security action.</p>
+<hr>
+<h2 id="audited-events">Audited Events</h2>
+<p>Login</p>
+<p>Logout</p>
+<p>Refresh Token</p>
+<p>Permission Checks</p>
+<p>Role Assignment</p>
+<p>Policy Evaluation</p>
+<p>Future Business Events</p>
+<hr>
+<h1 id="safe-audit-pattern">Safe Audit Pattern</h1>
+<p>Purpose:</p>
+<p>Prevent audit failures from crashing business logic.</p>
+<p>Example:</p>
+<pre class="hljs"><code><div>Audit fails
+ ↓
+Business still works
+</div></code></pre>
+<p>Implementation:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">safeAudit</span>(...)
+</div></code></pre>
+<hr>
+<h1 id="route-security">Route Security</h1>
+<p>Current approach:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">const</span> currentUser =
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">authorize</span>(request, {
+    <span class="hljs-attr">permission</span>:
+      <span class="hljs-title class_">Permissions</span>.<span class="hljs-property">ORGANIZATION_READ</span>,
+  });
+</div></code></pre>
+<p>Benefits:</p>
+<pre class="hljs"><code><div>Authenticate User
+Check Permissions
+Return Current User
+</div></code></pre>
+<p>Single line.</p>
+<hr>
+<h1 id="permission-groups">Permission Groups</h1>
+<p>Purpose:</p>
+<p>Avoid repeating permissions.</p>
+<p>Example:</p>
+<pre class="hljs"><code><div><span class="hljs-variable constant_">USERS</span>
+<span class="hljs-variable constant_">ROLES</span>
+<span class="hljs-variable constant_">ORGANIZATIONS</span>
+<span class="hljs-variable constant_">TAGS</span>
+<span class="hljs-variable constant_">AUDIT</span>
+<span class="hljs-variable constant_">INSPECTION</span>
+</div></code></pre>
+<p>Instead of:</p>
+<pre class="hljs"><code><div>user.create
+user.read
+user.update
+user.delete
+</div></code></pre>
+<p>everywhere.</p>
+<hr>
+<h1 id="role-permission-matrix">Role Permission Matrix</h1>
+<p>Purpose:</p>
+<p>Centralized role definition.</p>
+<p>Example:</p>
+<pre class="hljs"><code><div><span class="hljs-variable constant_">ROLE_PERMISSION_MATRIX</span>
+</div></code></pre>
+<p>Controls:</p>
+<pre class="hljs"><code><div>Public User
+User
+Auditor
+Inspector
+Supervisor
+Sub Manager
+Manager
+Admin
+Super Admin
+</div></code></pre>
+<p>in one location.</p>
+<hr>
+<h1 id="seed-data-built">Seed Data Built</h1>
+<h2 id="roles">Roles</h2>
+<pre class="hljs"><code><div>Super Admin
+Admin
+Manager
+Sub Manager
+Supervisor
+Inspector
+Auditor
+User
+Public User
+</div></code></pre>
+<hr>
+<h2 id="test-users">Test Users</h2>
+<p>Created for each role.</p>
+<p>Purpose:</p>
+<pre class="hljs"><code><div>Permission Testing
+Hierarchy Testing
+Policy Engine Testing
+</div></code></pre>
+<hr>
+<h1 id="architecture-achieved">Architecture Achieved</h1>
+<p>Current architecture:</p>
+<pre class="hljs"><code><div>Authentication
+    ↓
+Authorization Context
+    ↓
+Role Hierarchy
+    ↓
+Permission Inheritance
+    ↓
+Policy Engine
+    ↓
+Permission Guards
+    ↓
+Audit Logging
+    ↓
+Business Logic
+</div></code></pre>
+<p>This is already suitable for:</p>
+<pre class="hljs"><code><div>Government Systems
+Enterprise ERP
+Banking Systems
+Large Multi-Tenant Applications
+GIS Platforms
+Digital Tag Tracking Systems
+</div></code></pre>
+<hr>
+<h1 id="next-step">Next Step</h1>
+<p>Resume from:</p>
+<pre class="hljs"><code><div>STEP 28
+</div></code></pre>
+<p>Topic:</p>
+<pre class="hljs"><code><div>Organization Scope Authorization
+</div></code></pre>
+<p>Goal:</p>
+<p>Restrict users to their assigned organizations and organizational hierarchy.</p>
+<p>Example:</p>
+<p>Region User
+can access Region resources</p>
+<p>cannot access
+other Region resources</p>
+<pre class="hljs"><code><div></div></code></pre>
+
+</body>
+</html>
