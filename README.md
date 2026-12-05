@@ -14,6 +14,13 @@ pnpm dev
 bun dev
 ```
 
+pnpm exec prisma format
+pnpm exec prisma validate
+
+## Run your TypeScript check:
+
+pnpm exec tsc --noEmit
+
 pnpm build
 
 npm install -D prisma@latest @prisma/client@latest
@@ -60,6 +67,13 @@ npx prisma migrate reset // this will delete all the data
 ## then run again this
 
 npx prisma migrate dev --name initial_enterprise_schema // this will create migrations with name and migration.sql file
+
+## Create the database migration if new modle is created
+
+pnpm exec prisma migrate dev --name add_employee_domain_models --create-only
+
+<!-- Why --create-only?
+It generates the migration SQL without applying it yet. -->
 
 ## To Seed All the seed file from Prisma folder inside seed
 

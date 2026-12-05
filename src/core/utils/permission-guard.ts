@@ -1,4 +1,4 @@
-import { CurrentUser } from "../auth/current-user";
+import { CurrentUser } from "../auth/types/current-user";
 import { ADMIN_BYPASS_ROLES } from "../authorization/roles.constants";
 
 function hasBypassRole(currentUser: CurrentUser) {

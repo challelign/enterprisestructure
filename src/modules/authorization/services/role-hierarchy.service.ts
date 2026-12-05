@@ -21,7 +21,6 @@ export class RoleHierarchyService {
     return grants;
   }
 
-
   private async walkRole(
     roleId: string,
     permissions: Set<string>,

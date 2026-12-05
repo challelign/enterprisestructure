@@ -18,6 +18,8 @@ import { seedRoleUsers } from "./role-users.seed";
 import { cleanupDatabase } from "./cleanup";
 import { seedPermissions } from "./permission.seed";
 import { seedRolePermissions } from "./role-permission.seed";
+import { seedPositions } from "./position.seed";
+import { seedEmployees } from "./employee.seed";
 
 async function main() {
   console.log("🌱 Starting database seed...");
@@ -33,7 +35,17 @@ async function main() {
 
   console.log(`✅ Organization created: ${organization.name}`);
 
-  // 3. Roles
+  // 3. Positions
+  const positions = await seedPositions(tenant.id);
+
+  console.log(`✅ Positions created: ${positions.length}`);
+
+  // 4. Employees
+  const employees = await seedEmployees(tenant.id, organization.id);
+
+  console.log(`✅ Employees created: ${employees.length}`);
+
+  // 5. Roles
   const roles = await seedRoles(tenant.id);
 
   console.log(`✅ Roles created: ${roles.length}`);

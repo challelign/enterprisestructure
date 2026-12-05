@@ -5,6 +5,21 @@ export const PERMISSION_GROUPS = {
 
   ROLES: ["role.create", "role.read", "role.update", "role.delete"],
 
+  EMPLOYEES: [
+    "employee.create",
+    "employee.read",
+    "employee.update",
+    "employee.delete",
+    "employee.manage_unassigned",
+  ],
+
+  EMPLOYEE_ASSIGNMENTS: [
+    "employee_assignment.create",
+    "employee_assignment.read",
+    "employee_assignment.update",
+    "employee_assignment.end",
+  ],
+
   ORGANIZATIONS: [
     "organization.create",
     "organization.read",
@@ -60,6 +75,9 @@ export const ROLE_PERMISSION_MATRIX = {
     ...PERMISSION_GROUPS.ROLES,
     ...PERMISSION_GROUPS.ORGANIZATIONS,
     ...PERMISSION_GROUPS.AUDIT,
+
+    ...PERMISSION_GROUPS.EMPLOYEES,
+    ...PERMISSION_GROUPS.EMPLOYEE_ASSIGNMENTS,
   ],
 
   super_admin: [],

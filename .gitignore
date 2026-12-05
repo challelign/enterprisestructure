@@ -47,3 +47,7 @@ next-env.d.ts
 /generated/prisma
 
 /logs/*
+.agents
+.claude
+.next
+./wudsurf 

@@ -5,6 +5,44 @@ export async function seedPermissions(tenantId: string) {
     // Dashboard
     ["Dashboard Read", "dashboard.read", "dashboard", "read"],
 
+    // Employees
+    ["Employee Create", "employee.create", "employee", "create"],
+    ["Employee Read", "employee.read", "employee", "read"],
+    ["Employee Update", "employee.update", "employee", "update"],
+    ["Employee Delete", "employee.delete", "employee", "delete"],
+    [
+      "Employee Manage Unassigned",
+      "employee.manage_unassigned",
+      "employee",
+      "manage_unassigned",
+    ],
+
+    // Employee Assignments
+    [
+      "Employee Assignment Create",
+      "employee_assignment.create",
+      "employee_assignment",
+      "create",
+    ],
+    [
+      "Employee Assignment Read",
+      "employee_assignment.read",
+      "employee_assignment",
+      "read",
+    ],
+    [
+      "Employee Assignment Update",
+      "employee_assignment.update",
+      "employee_assignment",
+      "update",
+    ],
+    [
+      "Employee Assignment End",
+      "employee_assignment.end",
+      "employee_assignment",
+      "end",
+    ],
+
     // Users
     ["User Create", "user.create", "user", "create"],
     ["User Read", "user.read", "user", "read"],

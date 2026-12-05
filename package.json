@@ -4,8 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/banner.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/banner.mjs",
     "build": "prisma generate && next build",
+    "perm-seed": "bun run prisma/seed/seed-permissions-data-only.ts",
+    "empl": "bun run prisma/seed/seed-employee-data-only.ts",
+    "sql": "bun run prisma/seed/sql-query.ts",
+    "secondary-org": "bun run prisma/seed/seed-secondary-organization-data.ts",
+    "fix-path": "bun run prisma/seed/fix-organization-hierarchy.ts",
+    "seed-exorg": "bun run prisma/seed/seed-external-organization.ts",
     "start": "next start",
     "lint": "eslint"
   },

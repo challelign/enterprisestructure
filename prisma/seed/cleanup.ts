@@ -17,6 +17,14 @@ export async function cleanupDatabase() {
 
   await prisma.rolePermission.deleteMany();
 
+  // Employee domain — delete dependent records first
+  // foreign-key relationships,
+  await prisma.employeeOrganizationAssignment.deleteMany();
+
+  await prisma.employee.deleteMany();
+
+  await prisma.position.deleteMany();
+
   // Core Users
   await prisma.user.deleteMany();
 

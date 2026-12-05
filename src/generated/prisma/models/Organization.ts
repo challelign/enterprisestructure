@@ -450,6 +450,7 @@ export type OrganizationWhereInput = {
   authorizationAudits?: Prisma.AuthorizationAuditListRelationFilter
   userOrganizationRoles?: Prisma.UserOrganizationRoleListRelationFilter
   userClaims?: Prisma.UserClaimListRelationFilter
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -492,6 +493,7 @@ export type OrganizationOrderByWithRelationInput = {
   authorizationAudits?: Prisma.AuthorizationAuditOrderByRelationAggregateInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleOrderByRelationAggregateInput
   userClaims?: Prisma.UserClaimOrderByRelationAggregateInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -537,6 +539,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   authorizationAudits?: Prisma.AuthorizationAuditListRelationFilter
   userOrganizationRoles?: Prisma.UserOrganizationRoleListRelationFilter
   userClaims?: Prisma.UserClaimListRelationFilter
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentListRelationFilter
 }, "id" | "code">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -657,6 +660,7 @@ export type OrganizationCreateInput = {
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutOrganizationInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -697,6 +701,7 @@ export type OrganizationUncheckedCreateInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutOrganizationInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -737,6 +742,7 @@ export type OrganizationUpdateInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutOrganizationNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -777,6 +783,7 @@ export type OrganizationUncheckedUpdateInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutOrganizationNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -1139,6 +1146,20 @@ export type OrganizationUncheckedUpdateManyWithoutParentNestedInput = {
   deleteMany?: Prisma.OrganizationScalarWhereInput | Prisma.OrganizationScalarWhereInput[]
 }
 
+export type OrganizationCreateNestedOneWithoutEmployeeAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutEmployeeAssignmentsInput, Prisma.OrganizationUncheckedCreateWithoutEmployeeAssignmentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutEmployeeAssignmentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutEmployeeAssignmentsInput, Prisma.OrganizationUncheckedCreateWithoutEmployeeAssignmentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutEmployeeAssignmentsInput
+  upsert?: Prisma.OrganizationUpsertWithoutEmployeeAssignmentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutEmployeeAssignmentsInput, Prisma.OrganizationUpdateWithoutEmployeeAssignmentsInput>, Prisma.OrganizationUncheckedUpdateWithoutEmployeeAssignmentsInput>
+}
+
 export type OrganizationCreateNestedOneWithoutUserOrganizationRolesInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutUserOrganizationRolesInput, Prisma.OrganizationUncheckedCreateWithoutUserOrganizationRolesInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutUserOrganizationRolesInput
@@ -1222,6 +1243,7 @@ export type OrganizationCreateWithoutTenantInput = {
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutOrganizationInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutTenantInput = {
@@ -1261,6 +1283,7 @@ export type OrganizationUncheckedCreateWithoutTenantInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutOrganizationInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutTenantInput = {
@@ -1365,6 +1388,7 @@ export type OrganizationCreateWithoutChildrenInput = {
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutOrganizationInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutChildrenInput = {
@@ -1404,6 +1428,7 @@ export type OrganizationUncheckedCreateWithoutChildrenInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutOrganizationInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutChildrenInput = {
@@ -1448,6 +1473,7 @@ export type OrganizationCreateWithoutParentInput = {
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutOrganizationInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutParentInput = {
@@ -1487,6 +1513,7 @@ export type OrganizationUncheckedCreateWithoutParentInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutOrganizationInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutParentInput = {
@@ -1547,6 +1574,7 @@ export type OrganizationUpdateWithoutChildrenInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutOrganizationNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutChildrenInput = {
@@ -1586,6 +1614,7 @@ export type OrganizationUncheckedUpdateWithoutChildrenInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutOrganizationNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUpsertWithWhereUniqueWithoutParentInput = {
@@ -1602,6 +1631,182 @@ export type OrganizationUpdateWithWhereUniqueWithoutParentInput = {
 export type OrganizationUpdateManyWithWhereWithoutParentInput = {
   where: Prisma.OrganizationScalarWhereInput
   data: Prisma.XOR<Prisma.OrganizationUpdateManyMutationInput, Prisma.OrganizationUncheckedUpdateManyWithoutParentInput>
+}
+
+export type OrganizationCreateWithoutEmployeeAssignmentsInput = {
+  id?: string
+  name: string
+  code: string
+  displayName?: string | null
+  description?: string | null
+  hierarchyPath: string
+  hierarchyLevel?: number
+  organizationType: $Enums.OrganizationType
+  isActive?: boolean
+  isSystem?: boolean
+  country?: string | null
+  region?: string | null
+  zone?: string | null
+  woreda?: string | null
+  city?: string | null
+  address?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  settings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy?: string | null
+  updatedBy?: string | null
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
+  version?: number
+  tenant: Prisma.TenantCreateNestedOneWithoutOrganizationsInput
+  parent?: Prisma.OrganizationCreateNestedOneWithoutChildrenInput
+  children?: Prisma.OrganizationCreateNestedManyWithoutParentInput
+  authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutOrganizationInput
+  userOrganizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutOrganizationInput
+  userClaims?: Prisma.UserClaimCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutEmployeeAssignmentsInput = {
+  id?: string
+  tenantId: string
+  name: string
+  code: string
+  displayName?: string | null
+  description?: string | null
+  parentId?: string | null
+  hierarchyPath: string
+  hierarchyLevel?: number
+  organizationType: $Enums.OrganizationType
+  isActive?: boolean
+  isSystem?: boolean
+  country?: string | null
+  region?: string | null
+  zone?: string | null
+  woreda?: string | null
+  city?: string | null
+  address?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  email?: string | null
+  phone?: string | null
+  website?: string | null
+  settings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy?: string | null
+  updatedBy?: string | null
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
+  version?: number
+  children?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
+  authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutOrganizationInput
+  userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  userClaims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutEmployeeAssignmentsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutEmployeeAssignmentsInput, Prisma.OrganizationUncheckedCreateWithoutEmployeeAssignmentsInput>
+}
+
+export type OrganizationUpsertWithoutEmployeeAssignmentsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutEmployeeAssignmentsInput, Prisma.OrganizationUncheckedUpdateWithoutEmployeeAssignmentsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutEmployeeAssignmentsInput, Prisma.OrganizationUncheckedCreateWithoutEmployeeAssignmentsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutEmployeeAssignmentsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutEmployeeAssignmentsInput, Prisma.OrganizationUncheckedUpdateWithoutEmployeeAssignmentsInput>
+}
+
+export type OrganizationUpdateWithoutEmployeeAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hierarchyPath?: Prisma.StringFieldUpdateOperationsInput | string
+  hierarchyLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  organizationType?: Prisma.EnumOrganizationTypeFieldUpdateOperationsInput | $Enums.OrganizationType
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  woreda?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  settings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutOrganizationsNestedInput
+  parent?: Prisma.OrganizationUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
+  authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutOrganizationNestedInput
+  userOrganizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  userClaims?: Prisma.UserClaimUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutEmployeeAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hierarchyPath?: Prisma.StringFieldUpdateOperationsInput | string
+  hierarchyLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  organizationType?: Prisma.EnumOrganizationTypeFieldUpdateOperationsInput | $Enums.OrganizationType
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  woreda?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  settings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  children?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
+  authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutOrganizationNestedInput
+  userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  userClaims?: Prisma.UserClaimUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutUserOrganizationRolesInput = {
@@ -1641,6 +1846,7 @@ export type OrganizationCreateWithoutUserOrganizationRolesInput = {
   children?: Prisma.OrganizationCreateNestedManyWithoutParentInput
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutUserOrganizationRolesInput = {
@@ -1680,6 +1886,7 @@ export type OrganizationUncheckedCreateWithoutUserOrganizationRolesInput = {
   children?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutUserOrganizationRolesInput = {
@@ -1735,6 +1942,7 @@ export type OrganizationUpdateWithoutUserOrganizationRolesInput = {
   children?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutUserOrganizationRolesInput = {
@@ -1774,6 +1982,7 @@ export type OrganizationUncheckedUpdateWithoutUserOrganizationRolesInput = {
   children?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutUserClaimsInput = {
@@ -1813,6 +2022,7 @@ export type OrganizationCreateWithoutUserClaimsInput = {
   children?: Prisma.OrganizationCreateNestedManyWithoutParentInput
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutOrganizationInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutUserClaimsInput = {
@@ -1852,6 +2062,7 @@ export type OrganizationUncheckedCreateWithoutUserClaimsInput = {
   children?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutOrganizationInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutUserClaimsInput = {
@@ -1907,6 +2118,7 @@ export type OrganizationUpdateWithoutUserClaimsInput = {
   children?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutOrganizationNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutUserClaimsInput = {
@@ -1946,6 +2158,7 @@ export type OrganizationUncheckedUpdateWithoutUserClaimsInput = {
   children?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutOrganizationNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAuthorizationAuditsInput = {
@@ -1985,6 +2198,7 @@ export type OrganizationCreateWithoutAuthorizationAuditsInput = {
   children?: Prisma.OrganizationCreateNestedManyWithoutParentInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAuthorizationAuditsInput = {
@@ -2024,6 +2238,7 @@ export type OrganizationUncheckedCreateWithoutAuthorizationAuditsInput = {
   children?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
   userClaims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAuthorizationAuditsInput = {
@@ -2079,6 +2294,7 @@ export type OrganizationUpdateWithoutAuthorizationAuditsInput = {
   children?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAuthorizationAuditsInput = {
@@ -2118,6 +2334,7 @@ export type OrganizationUncheckedUpdateWithoutAuthorizationAuditsInput = {
   children?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyTenantInput = {
@@ -2192,6 +2409,7 @@ export type OrganizationUpdateWithoutTenantInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutOrganizationNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutTenantInput = {
@@ -2231,6 +2449,7 @@ export type OrganizationUncheckedUpdateWithoutTenantInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutOrganizationNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateManyWithoutTenantInput = {
@@ -2340,6 +2559,7 @@ export type OrganizationUpdateWithoutParentInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutOrganizationNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutParentInput = {
@@ -2379,6 +2599,7 @@ export type OrganizationUncheckedUpdateWithoutParentInput = {
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutOrganizationNestedInput
   userOrganizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
   userClaims?: Prisma.UserClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  employeeAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateManyWithoutParentInput = {
@@ -2426,6 +2647,7 @@ export type OrganizationCountOutputType = {
   authorizationAudits: number
   userOrganizationRoles: number
   userClaims: number
+  employeeAssignments: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2433,6 +2655,7 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   authorizationAudits?: boolean | OrganizationCountOutputTypeCountAuthorizationAuditsArgs
   userOrganizationRoles?: boolean | OrganizationCountOutputTypeCountUserOrganizationRolesArgs
   userClaims?: boolean | OrganizationCountOutputTypeCountUserClaimsArgs
+  employeeAssignments?: boolean | OrganizationCountOutputTypeCountEmployeeAssignmentsArgs
 }
 
 /**
@@ -2471,6 +2694,13 @@ export type OrganizationCountOutputTypeCountUserOrganizationRolesArgs<ExtArgs ex
  */
 export type OrganizationCountOutputTypeCountUserClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.UserClaimWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountEmployeeAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EmployeeOrganizationAssignmentWhereInput
 }
 
 
@@ -2514,6 +2744,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   authorizationAudits?: boolean | Prisma.Organization$authorizationAuditsArgs<ExtArgs>
   userOrganizationRoles?: boolean | Prisma.Organization$userOrganizationRolesArgs<ExtArgs>
   userClaims?: boolean | Prisma.Organization$userClaimsArgs<ExtArgs>
+  employeeAssignments?: boolean | Prisma.Organization$employeeAssignmentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -2637,6 +2868,7 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   authorizationAudits?: boolean | Prisma.Organization$authorizationAuditsArgs<ExtArgs>
   userOrganizationRoles?: boolean | Prisma.Organization$userOrganizationRolesArgs<ExtArgs>
   userClaims?: boolean | Prisma.Organization$userClaimsArgs<ExtArgs>
+  employeeAssignments?: boolean | Prisma.Organization$employeeAssignmentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2657,6 +2889,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     authorizationAudits: Prisma.$AuthorizationAuditPayload<ExtArgs>[]
     userOrganizationRoles: Prisma.$UserOrganizationRolePayload<ExtArgs>[]
     userClaims: Prisma.$UserClaimPayload<ExtArgs>[]
+    employeeAssignments: Prisma.$EmployeeOrganizationAssignmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3092,6 +3325,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   authorizationAudits<T extends Prisma.Organization$authorizationAuditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$authorizationAuditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthorizationAuditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userOrganizationRoles<T extends Prisma.Organization$userOrganizationRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$userOrganizationRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserOrganizationRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userClaims<T extends Prisma.Organization$userClaimsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$userClaimsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  employeeAssignments<T extends Prisma.Organization$employeeAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$employeeAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployeeOrganizationAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3667,6 +3901,30 @@ export type Organization$userClaimsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.UserClaimScalarFieldEnum | Prisma.UserClaimScalarFieldEnum[]
+}
+
+/**
+ * Organization.employeeAssignments
+ */
+export type Organization$employeeAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EmployeeOrganizationAssignment
+   */
+  select?: Prisma.EmployeeOrganizationAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EmployeeOrganizationAssignment
+   */
+  omit?: Prisma.EmployeeOrganizationAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmployeeOrganizationAssignmentInclude<ExtArgs> | null
+  where?: Prisma.EmployeeOrganizationAssignmentWhereInput
+  orderBy?: Prisma.EmployeeOrganizationAssignmentOrderByWithRelationInput | Prisma.EmployeeOrganizationAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.EmployeeOrganizationAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EmployeeOrganizationAssignmentScalarFieldEnum | Prisma.EmployeeOrganizationAssignmentScalarFieldEnum[]
 }
 
 /**

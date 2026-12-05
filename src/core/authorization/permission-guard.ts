@@ -1,6 +1,6 @@
 import { ForbiddenError } from "@/core/errors/forbidden-error";
 
-import { CurrentUser } from "@/core/auth/current-user";
+import { CurrentUser } from "@/core/auth/types/current-user";
 
 import { Roles, ADMIN_BYPASS_ROLES } from "./roles.constants";
 import { PolicyEngineService } from "@/modules/authorization/services/policy-engine.service";

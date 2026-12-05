@@ -25,4 +25,16 @@ export const Permissions = {
   TAG_READ: "tag.read",
   TAG_UPDATE: "tag.update",
   TAG_DELETE: "tag.delete",
+
+  // Employee
+  EMPLOYEE_CREATE: "employee.create",
+  EMPLOYEE_READ: "employee.read",
+  EMPLOYEE_UPDATE: "employee.update",
+  EMPLOYEE_DELETE: "employee.delete",
+  EMPLOYEE_MANAGE_UNASSIGNED: "employee.manage_unassigned",
+
+  EMPLOYEE_ASSIGNMENT_CREATE: "employee_assignment.create",
+  EMPLOYEE_ASSIGNMENT_READ: "employee_assignment.read",
+  EMPLOYEE_ASSIGNMENT_UPDATE: "employee_assignment.update",
+  EMPLOYEE_ASSIGNMENT_END: "employee_assignment.end",
 } as const;
