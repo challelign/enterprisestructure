@@ -75,6 +75,8 @@ pnpm exec prisma migrate dev --name add_employee_domain_models --create-only
 <!-- Why --create-only?
 It generates the migration SQL without applying it yet. -->
 
+
+
 ## To Seed All the seed file from Prisma folder inside seed
 
 npx prisma db seed
