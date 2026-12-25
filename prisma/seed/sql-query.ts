@@ -136,7 +136,7 @@ type EmployeeDeletedStatusRow = {
 const employeeNumber = "SEED-EMP-0001";
 const outsideScopeEmployeeNumber = "EMP-OUTSIDE-SCOPE-001";
 const outsideScopeEmployeeId = "9d70bd09-988d-4713-8874-428c1de4fa7b";
-const tenantId = "8b85a020-922c-4ff4-8e15-b0a50bac1886";
+const tenantId = "edd3e5ca-7a9c-46fa-b99c-ec19dd200ac4";
 const adminEmail = "admin@moa.gov.et";
 const externalOrganizationCode = "MOA-EXTERNAL";
 
@@ -161,8 +161,8 @@ async function main() {
         AND e."isDeleted" = false
     `;
 
-  // console.log(`Active employees assigned to ${externalOrganizationCode}:`);
-  // console.table(externalScopeEmployees);
+  console.log(`Active employees assigned to ${externalOrganizationCode}:`);
+  console.table(externalScopeEmployees);
 
   // Retrieve the test employee ID and assigned organization.
   const employeeIdLookup = await prisma.$queryRaw<EmployeeIdLookupRow[]>`
@@ -505,8 +505,8 @@ async function main() {
     )
   `;
 
-  //   console.log("Active assignment counts:");
-  //   console.table(assignmentCounts);
+    console.log("Active assignment counts:");
+    console.table(assignmentCounts);
 
   // Inspect assignment status and dates before ending an assignment.
   const assignmentStatuses = await prisma.$queryRaw<AssignmentStatusRow[]>`
@@ -527,8 +527,8 @@ async function main() {
     ORDER BY a."startDate"
   `;
 
-  //   console.log(`Assignment statuses for ${employeeNumber}:`);
-  //   console.table(assignmentStatuses);
+    console.log(`Assignment statuses for ${employeeNumber}:`);
+    console.table(assignmentStatuses);
 }
 
 main()

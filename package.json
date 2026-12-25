@@ -8,6 +8,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/banner.mjs",
     "build": "prisma generate && next build",
+    "db-seed": "bun run prisma/seed/index.ts",
     "perm-seed": "bun run prisma/seed/seed-permissions-data-only.ts",
     "empl": "bun run prisma/seed/seed-employee-data-only.ts",
     "sql": "bun run prisma/seed/sql-query.ts",
@@ -50,6 +51,12 @@
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "effect": ">=3.22.4"
+    "effect": "^3.22.4"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "msgpackr-extract@3.0.4": true,
+    "prisma@7.10.1": true,
+    "unrs-resolver@1.12.2": true
   }
 }

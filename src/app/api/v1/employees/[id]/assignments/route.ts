@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { apiHandler } from "@/shared/utils/api-handler";
 import { authorize } from "@/core/auth/authorize";
 import { Permissions } from "@/core/authorization/permission.constants";
-
+import { hasPermission } from "@/core/authorization/permission-guard";
 import { EmployeeAssignmentService } from "@/modules/employee-assignment/services/employee-assignment.service";
 
 import { createEmployeeAssignmentSchema } from "@/modules/employee-assignment/validators/employee-assignment.schema";
@@ -27,12 +27,17 @@ export async function GET(request: NextRequest, context: RouteContext) {
       permission: Permissions.EMPLOYEE_ASSIGNMENT_READ,
     });
 
+    const canManageUnassigned = hasPermission(
+      currentUser,
+      Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
+    );
     const { id: employeeId } = await context.params;
 
     const assignments = await assignmentService.getAssignmentHistory(
       currentUser.tenantId,
       employeeId,
       currentUser.accessibleOrganizationIds,
+      canManageUnassigned,
     );
 
     return {
@@ -59,6 +64,10 @@ export async function POST(request: NextRequest, context: RouteContext) {
       permission: Permissions.EMPLOYEE_ASSIGNMENT_CREATE,
     });
 
+    const canManageUnassigned = hasPermission(
+      currentUser,
+      Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
+    );
     const { id: employeeId } = await context.params;
 
     const body = await request.json();
@@ -70,6 +79,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
       employeeId,
       data,
       currentUser.accessibleOrganizationIds,
+      canManageUnassigned,
     );
 
     return {

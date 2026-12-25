@@ -7,7 +7,7 @@ import { ForbiddenError } from "@/core/errors/forbidden-error";
 
 import { EmployeeService } from "@/modules/employee/services/employee.service";
 import { updateEmployeeSchema } from "@/modules/employee/validators/employee.schema";
-
+import { hasPermission } from "@/core/authorization/permission-guard";
 const employeeService = new EmployeeService();
 
 type RouteContext = {
@@ -48,7 +48,8 @@ export async function GET(request: NextRequest, context: RouteContext) {
 
     const { id } = await context.params;
 
-    const includeUnassigned = currentUser.permissions.includes(
+    const includeUnassigned = hasPermission(
+      currentUser,
       Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );
 
@@ -82,10 +83,10 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
     const { id } = await context.params;
 
-    const includeUnassigned = currentUser.permissions.includes(
+    const includeUnassigned = hasPermission(
+      currentUser,
       Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );
-
     await ensureEmployeeAccess(
       currentUser.tenantId,
       id,
@@ -120,7 +121,8 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
 
     const { id } = await context.params;
 
-    const includeUnassigned = currentUser.permissions.includes(
+    const includeUnassigned = hasPermission(
+      currentUser,
       Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );
 

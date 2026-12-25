@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { apiHandler } from "@/shared/utils/api-handler";
 import { authorize } from "@/core/auth/authorize";
+import { hasPermission } from "@/core/authorization/permission-guard";
 import { Permissions } from "@/core/authorization/permission.constants";
 import { ForbiddenError } from "@/core/errors/forbidden-error";
 
@@ -11,10 +12,6 @@ import { createEmployeeSchema } from "@/modules/employee/validators/employee.sch
 
 const employeeService = new EmployeeService();
 
-/**
- * Extend the existing employee schema with optional
- * initial organization assignment fields.
- */
 const createEmployeeWithAssignmentSchema = createEmployeeSchema
   .and(
     z.object({
@@ -37,24 +34,17 @@ const createEmployeeWithAssignmentSchema = createEmployeeSchema
 
 /**
  * GET /api/v1/employees
- *
  * List employees visible within the authenticated user's scope.
  */
 export async function GET(request: NextRequest) {
   return apiHandler(async () => {
     const currentUser = await authorize(request, {
       permission: Permissions.EMPLOYEE_READ,
-
-      // anyPermissions: [
-      //   Permissions.EMPLOYEE_READ,
-      //   Permissions.TAG_READ,
-      //   Permissions.TAG_UPDATE,
-      // ],
     });
 
-    const canManageUnassigned = currentUser.permissions.includes(
-      // Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
-      Permissions.TAG_READ,
+    const canManageUnassigned = hasPermission(
+      currentUser,
+      Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );
 
     const employees = await employeeService.getEmployeesByScope(
@@ -72,39 +62,40 @@ export async function GET(request: NextRequest) {
 
 /**
  * POST /api/v1/employees
- *
  * Create an employee with an optional initial assignment.
  */
 export async function POST(request: NextRequest) {
   return apiHandler(async () => {
     const currentUser = await authorize(request, {
-      // permission: Permissions.EMPLOYEE_CREATE,
-      anyPermissions: [
-        Permissions.TAG_READ,
-        Permissions.TAG_UPDATE,
-        Permissions.EMPLOYEE_CREATE,
-        Permissions.EMPLOYEE_READ,
-      ],
+      permission: Permissions.EMPLOYEE_CREATE,
     });
 
-    console.log("Current user:", currentUser); // Log the current user for debugging
-
+    console.log(
+      "AUTHORIZATION DEBUG",
+      JSON.stringify(
+        {
+          roles: currentUser.roles,
+          permissions: currentUser.permissions,
+          employeeReadGrants: currentUser.permissionGrants.filter(
+            (grant) => grant.permissionKey === "employee.read",
+          ),
+        },
+        null,
+        2,
+      ),
+    );
     const body = await request.json();
-    console.log("Request body:", body); // Log the request body for debugging
-
-    // const data = body;
     const data = createEmployeeWithAssignmentSchema.parse(body);
 
     const hasInitialAssignment = Boolean(
       data.organizationId && data.positionId,
     );
 
-    const canManageUnassigned = currentUser.permissions.includes(
+    const canManageUnassigned = hasPermission(
+      currentUser,
       Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );
 
-    // An employee without an initial assignment requires HR-level permission.
-    // Example without an initial assignment (requires EMPLOYEE_MANAGE_UNASSIGNED):
     if (!hasInitialAssignment && !canManageUnassigned) {
       throw new ForbiddenError(
         "You need permission to create employees without an organization assignment.",

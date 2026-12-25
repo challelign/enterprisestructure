@@ -64,6 +64,7 @@ export class EmployeeAssignmentService {
     employeeId: string,
     data: CreateEmployeeAssignmentInput,
     accessibleOrganizationIds: string[],
+    canManageUnassigned: boolean,
   ) {
     if (!accessibleOrganizationIds.includes(data.organizationId)) {
       throw new ForbiddenError(
@@ -91,7 +92,38 @@ export class EmployeeAssignmentService {
         if (!employee) {
           throw new ValidationError("Employee not found.");
         }
+        // Check whether the employee has any active assignments.
+        const activeAssignments =
+          await tx.employeeOrganizationAssignment.findMany({
+            where: {
+              tenantId,
+              employeeId,
+              isActive: true,
+              isDeleted: false,
+            },
+            select: {
+              organizationId: true,
+            },
+          });
 
+        // Employees with existing assignments must have at least
+        // one active assignment within the user's organization scope.
+        if (activeAssignments.length > 0) {
+          const hasAccessibleAssignment = activeAssignments.some((assignment) =>
+            accessibleOrganizationIds.includes(assignment.organizationId),
+          );
+
+          if (!hasAccessibleAssignment) {
+            throw new ForbiddenError(
+              "You do not have access to this employee.",
+            );
+          }
+        } else if (!canManageUnassigned) {
+          // Employees without active assignments require this permission.
+          throw new ForbiddenError(
+            "You do not have permission to assign an unassigned employee.",
+          );
+        }
         if (
           employee.employmentStatus === "TERMINATED" ||
           employee.employmentStatus === "RETIRED"
@@ -350,10 +382,12 @@ export class EmployeeAssignmentService {
   /**
    * Retrieve an employee's assignment history.
    */
+
   async getAssignmentHistory(
     tenantId: string,
     employeeId: string,
     accessibleOrganizationIds: string[],
+    canManageUnassigned: boolean,
   ) {
     const employee = await prisma.employee.findFirst({
       where: {
@@ -368,6 +402,27 @@ export class EmployeeAssignmentService {
       throw new ValidationError("Employee not found.");
     }
 
+    // Check the employee's current active assignments.
+    const activeAssignments = await this.repository.findActiveByEmployee(
+      tenantId,
+      employeeId,
+    );
+
+    if (activeAssignments.length > 0) {
+      const hasAccessibleAssignment = activeAssignments.some((assignment) =>
+        accessibleOrganizationIds.includes(assignment.organizationId),
+      );
+
+      if (!hasAccessibleAssignment) {
+        throw new ForbiddenError("You do not have access to this employee.");
+      }
+    } else if (!canManageUnassigned) {
+      throw new ForbiddenError(
+        "You do not have permission to access an unassigned employee.",
+      );
+    }
+
+    // Return only history belonging to accessible organizations.
     const assignments = await this.repository.findByEmployee(
       tenantId,
       employeeId,
