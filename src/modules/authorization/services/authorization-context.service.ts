@@ -39,6 +39,7 @@ export class AuthorizationContextService {
     for (const orgRole of user.organizationRoles) {
       const inheritedPermissions = await this.hierarchyService.getPermissions(
         orgRole.roleId,
+        user.tenantId,
       );
 
       inheritedPermissions.forEach((permission) =>
@@ -47,6 +48,7 @@ export class AuthorizationContextService {
 
       const grants = await this.hierarchyService.getPermissionGrants(
         orgRole.roleId,
+        user.tenantId,
       );
 
       permissionGrants.push(...grants);

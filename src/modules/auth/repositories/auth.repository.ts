@@ -60,13 +60,38 @@ export class AuthRepository {
   async findUserForAuthorization(userId: string) {
     const now = new Date();
 
-    return prisma.user.findFirst({
+    // First, establish the user's tenant boundary.
+    const userTenant = await prisma.user.findFirst({
       where: {
         id: userId,
         isActive: true,
         isDeleted: false,
         accountStatus: "ACTIVE",
+        tenant: {
+          is: {
+            isActive: true,
+          },
+        },
+      },
+      select: {
+        tenantId: true,
+      },
+    });
 
+    if (!userTenant) {
+      return null;
+    }
+
+    const tenantId = userTenant.tenantId;
+
+    // Load authorization data strictly within that tenant.
+    return prisma.user.findFirst({
+      where: {
+        id: userId,
+        tenantId,
+        isActive: true,
+        isDeleted: false,
+        accountStatus: "ACTIVE",
         tenant: {
           is: {
             isActive: true,
@@ -80,25 +105,22 @@ export class AuthRepository {
 
         organizationRoles: {
           where: {
+            tenantId,
             isActive: true,
 
-            // Ignore expired role assignments.
-            OR: [
-              { expiresAt: null },
-              { expiresAt: { gt: now } },
-            ],
+            OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
 
-            // Only assignments to active organizations.
             organization: {
               is: {
+                tenantId,
                 isActive: true,
                 isDeleted: false,
               },
             },
 
-            // Only active, non-deleted roles.
             role: {
               is: {
+                tenantId,
                 isActive: true,
                 isDeleted: false,
               },
@@ -111,6 +133,15 @@ export class AuthRepository {
             role: {
               include: {
                 permissions: {
+                  where: {
+                    tenantId,
+                    isActive: true,
+                    permission: {
+                      is: {
+                        tenantId,
+                      },
+                    },
+                  },
                   include: {
                     permission: true,
                   },
@@ -122,5 +153,4 @@ export class AuthRepository {
       },
     });
   }
-
 }

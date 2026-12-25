@@ -2,57 +2,51 @@
 import { AuthorizationRepository } from "../repositories/authorization.repository";
 import { PermissionGrant } from "../types/permission-grant";
 
-/**
- * Why this is better
-  Concern ------>	Result
-  Circular inheritance ------>	Prevented
-  Inactive roles------>	Excluded
-  Deleted roles ------>	Excluded
-  Inactive RolePermission ------>	Excluded
-  ALLOW grants ------>	Preserved
-  DENY  grants ------>	Preserved
-  Parent inheritance------>	Preserved
-  Duplicate permission keys ------>	Removed by getPermissions()
-  
- */
 export class RoleHierarchyService {
   private repo = new AuthorizationRepository();
 
-  async getPermissions(roleId: string): Promise<string[]> {
-    const grants = await this.getPermissionGrants(roleId);
+  async getPermissions(
+    roleId: string,
+    tenantId: string,
+  ): Promise<string[]> {
+    const grants = await this.getPermissionGrants(roleId, tenantId);
 
-    return [
-      ...new Set(grants.map((grant) => grant.permissionKey)),
-    ];
+    return [...new Set(grants.map((grant) => grant.permissionKey))];
   }
 
   async getPermissionGrants(
     roleId: string,
+    tenantId: string,
   ): Promise<PermissionGrant[]> {
     const grants: PermissionGrant[] = [];
     const visited = new Set<string>();
 
-    await this.walkRoleGrants(roleId, grants, visited);
+    await this.walkRoleGrants(roleId, tenantId, grants, visited);
 
     return grants;
   }
 
   private async walkRoleGrants(
     roleId: string,
+    tenantId: string,
     grants: PermissionGrant[],
     visited: Set<string>,
   ): Promise<void> {
-    // Prevent circular role inheritance.
+    // Prevent circular inheritance.
     if (visited.has(roleId)) {
       return;
     }
 
     visited.add(roleId);
 
-    // Repository excludes inactive and deleted roles,
-    // and inactive RolePermission records.
-    const role = await this.repo.findRoleWithPermissions(roleId);
+    // Only load roles and grants belonging to the user's tenant.
+    const role = await this.repo.findRoleWithPermissions(
+      roleId,
+      tenantId,
+    );
 
+    // A missing, inactive, deleted, or cross-tenant role
+    // contributes no permissions.
     if (!role) {
       return;
     }
@@ -68,10 +62,11 @@ export class RoleHierarchyService {
       });
     }
 
-    // Continue through the parent role.
+    // Continue through the parent role using the SAME tenant ID.
     if (role.inheritsFromId) {
       await this.walkRoleGrants(
         role.inheritsFromId,
+        tenantId,
         grants,
         visited,
       );

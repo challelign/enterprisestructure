@@ -204,9 +204,10 @@ model Organization {
   description String?
 
   // Hierarchy
+  // Hierarchy
   parentId String?
 
-  parent Organization? @relation("OrganizationHierarchy", fields: [parentId], references: [id])
+  parent Organization? @relation("OrganizationHierarchy", fields: [parentId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
 
   children Organization[] @relation("OrganizationHierarchy")
 
@@ -259,6 +260,7 @@ model Organization {
   userClaims            UserClaim[]
   employeeAssignments   EmployeeOrganizationAssignment[]
 
+  @@unique([id, tenantId])
   @@index([tenantId])
   @@index([parentId])
   @@index([hierarchyPath])
@@ -340,6 +342,7 @@ model User {
 
   authorizationAudits AuthorizationAudit[]
 
+  @@unique([id, tenantId])
   @@index([tenantId])
   @@index([email])
   @@index([username])
@@ -595,7 +598,7 @@ model Role {
 
   inheritsFromId String?
 
-  inheritsFrom Role? @relation("RoleHierarchy", fields: [inheritsFromId], references: [id])
+  inheritsFrom Role? @relation("RoleHierarchy", fields: [inheritsFromId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
 
   inheritedRoles Role[] @relation("RoleHierarchy")
 
@@ -624,6 +627,7 @@ model Role {
 
   userOrganizationRoles UserOrganizationRole[]
 
+  @@unique([id, tenantId])
   @@index([tenantId])
   @@index([roleKey])
   @@index([hierarchyLevel])
@@ -665,6 +669,7 @@ model Permission {
 
   rolePermissions RolePermission[]
 
+  @@unique([id, tenantId])
   @@index([tenantId])
   @@index([permissionKey])
   @@index([resource])
@@ -681,10 +686,10 @@ model RolePermission {
   tenantId String
 
   roleId String
-  role   Role   @relation(fields: [roleId], references: [id])
+  role   Role   @relation(fields: [roleId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
 
   permissionId String
-  permission   Permission @relation(fields: [permissionId], references: [id])
+  permission   Permission @relation(fields: [permissionId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
 
   effect PermissionEffect @default(ALLOW)
 
@@ -714,13 +719,13 @@ model UserOrganizationRole {
   tenantId String
 
   userId String
-  user   User   @relation(fields: [userId], references: [id])
+  user   User   @relation(fields: [userId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
 
   organizationId String
-  organization   Organization @relation(fields: [organizationId], references: [id])
+  organization   Organization @relation(fields: [organizationId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
 
   roleId String
-  role   Role   @relation(fields: [roleId], references: [id])
+  role   Role   @relation(fields: [roleId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
 
   isPrimary Boolean @default(false)
 
