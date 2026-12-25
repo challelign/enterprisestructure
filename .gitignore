@@ -41,13 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 /generated/prisma
-
-/generated/prisma
-
-/generated/prisma
-
+/src/generated/prisma/
 /logs/*
+./wudsurf
 .agents
 .claude
 .next
-./wudsurf 
