@@ -414,6 +414,7 @@ export type UserWhereInput = {
   mfaMethods?: Prisma.UserMfaMethodListRelationFilter
   organizationRoles?: Prisma.UserOrganizationRoleListRelationFilter
   claims?: Prisma.UserClaimListRelationFilter
+  employee?: Prisma.XOR<Prisma.EmployeeNullableScalarRelationFilter, Prisma.EmployeeWhereInput> | null
   authorizationAudits?: Prisma.AuthorizationAuditListRelationFilter
 }
 
@@ -453,6 +454,7 @@ export type UserOrderByWithRelationInput = {
   mfaMethods?: Prisma.UserMfaMethodOrderByRelationAggregateInput
   organizationRoles?: Prisma.UserOrganizationRoleOrderByRelationAggregateInput
   claims?: Prisma.UserClaimOrderByRelationAggregateInput
+  employee?: Prisma.EmployeeOrderByWithRelationInput
   authorizationAudits?: Prisma.AuthorizationAuditOrderByRelationAggregateInput
 }
 
@@ -495,6 +497,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   mfaMethods?: Prisma.UserMfaMethodListRelationFilter
   organizationRoles?: Prisma.UserOrganizationRoleListRelationFilter
   claims?: Prisma.UserClaimListRelationFilter
+  employee?: Prisma.XOR<Prisma.EmployeeNullableScalarRelationFilter, Prisma.EmployeeWhereInput> | null
   authorizationAudits?: Prisma.AuthorizationAuditListRelationFilter
 }, "id" | "username" | "email">
 
@@ -605,6 +608,7 @@ export type UserCreateInput = {
   mfaMethods?: Prisma.UserMfaMethodCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutUserInput
 }
 
@@ -643,6 +647,7 @@ export type UserUncheckedCreateInput = {
   mfaMethods?: Prisma.UserMfaMethodUncheckedCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -681,6 +686,7 @@ export type UserUpdateInput = {
   mfaMethods?: Prisma.UserMfaMethodUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutUserNestedInput
 }
 
@@ -719,6 +725,7 @@ export type UserUncheckedUpdateInput = {
   mfaMethods?: Prisma.UserMfaMethodUncheckedUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUncheckedUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -931,14 +938,14 @@ export type UserSumOrderByAggregateInput = {
   version?: Prisma.SortOrder
 }
 
-export type UserScalarRelationFilter = {
-  is?: Prisma.UserWhereInput
-  isNot?: Prisma.UserWhereInput
-}
-
 export type UserNullableScalarRelationFilter = {
   is?: Prisma.UserWhereInput | null
   isNot?: Prisma.UserWhereInput | null
+}
+
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
 }
 
 export type UserCreateNestedManyWithoutTenantInput = {
@@ -989,6 +996,22 @@ export type EnumUserTypeFieldUpdateOperationsInput = {
 
 export type EnumAccountStatusFieldUpdateOperationsInput = {
   set?: $Enums.AccountStatus
+}
+
+export type UserCreateNestedOneWithoutEmployeeInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEmployeeInput, Prisma.UserUncheckedCreateWithoutEmployeeInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEmployeeInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutEmployeeNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEmployeeInput, Prisma.UserUncheckedCreateWithoutEmployeeInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEmployeeInput
+  upsert?: Prisma.UserUpsertWithoutEmployeeInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEmployeeInput, Prisma.UserUpdateWithoutEmployeeInput>, Prisma.UserUncheckedUpdateWithoutEmployeeInput>
 }
 
 export type UserCreateNestedOneWithoutProfileInput = {
@@ -1111,6 +1134,7 @@ export type UserCreateWithoutTenantInput = {
   mfaMethods?: Prisma.UserMfaMethodCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutUserInput
 }
 
@@ -1148,6 +1172,7 @@ export type UserUncheckedCreateWithoutTenantInput = {
   mfaMethods?: Prisma.UserMfaMethodUncheckedCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1212,6 +1237,174 @@ export type UserScalarWhereInput = {
   version?: Prisma.IntFilter<"User"> | number
 }
 
+export type UserCreateWithoutEmployeeInput = {
+  id?: string
+  username: string
+  email: string
+  phoneNumber?: string | null
+  userType?: $Enums.UserType
+  passwordHash: string
+  passwordChangedAt?: Date | string | null
+  mustChangePassword?: boolean
+  accountStatus?: $Enums.AccountStatus
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  lastLoginAt?: Date | string | null
+  lastLoginIp?: string | null
+  emailVerifiedAt?: Date | string | null
+  phoneVerifiedAt?: Date | string | null
+  mfaEnabled?: boolean
+  securityStamp?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy?: string | null
+  updatedBy?: string | null
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
+  version?: number
+  tenant: Prisma.TenantCreateNestedOneWithoutUsersInput
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  mfaMethods?: Prisma.UserMfaMethodCreateNestedManyWithoutUserInput
+  organizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutUserInput
+  claims?: Prisma.UserClaimCreateNestedManyWithoutUserInput
+  authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutEmployeeInput = {
+  id?: string
+  tenantId: string
+  username: string
+  email: string
+  phoneNumber?: string | null
+  userType?: $Enums.UserType
+  passwordHash: string
+  passwordChangedAt?: Date | string | null
+  mustChangePassword?: boolean
+  accountStatus?: $Enums.AccountStatus
+  isActive?: boolean
+  isLocked?: boolean
+  lockedUntil?: Date | string | null
+  failedLoginAttempts?: number
+  lastLoginAt?: Date | string | null
+  lastLoginIp?: string | null
+  emailVerifiedAt?: Date | string | null
+  phoneVerifiedAt?: Date | string | null
+  mfaEnabled?: boolean
+  securityStamp?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy?: string | null
+  updatedBy?: string | null
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
+  version?: number
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  mfaMethods?: Prisma.UserMfaMethodUncheckedCreateNestedManyWithoutUserInput
+  organizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  claims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutUserInput
+  authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutEmployeeInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEmployeeInput, Prisma.UserUncheckedCreateWithoutEmployeeInput>
+}
+
+export type UserUpsertWithoutEmployeeInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEmployeeInput, Prisma.UserUncheckedUpdateWithoutEmployeeInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEmployeeInput, Prisma.UserUncheckedCreateWithoutEmployeeInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEmployeeInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEmployeeInput, Prisma.UserUncheckedUpdateWithoutEmployeeInput>
+}
+
+export type UserUpdateWithoutEmployeeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userType?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  securityStamp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  mfaMethods?: Prisma.UserMfaMethodUpdateManyWithoutUserNestedInput
+  organizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutUserNestedInput
+  claims?: Prisma.UserClaimUpdateManyWithoutUserNestedInput
+  authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEmployeeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userType?: Prisma.EnumUserTypeFieldUpdateOperationsInput | $Enums.UserType
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  securityStamp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  mfaMethods?: Prisma.UserMfaMethodUncheckedUpdateManyWithoutUserNestedInput
+  organizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  claims?: Prisma.UserClaimUncheckedUpdateManyWithoutUserNestedInput
+  authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutProfileInput = {
   id?: string
   username: string
@@ -1246,6 +1439,7 @@ export type UserCreateWithoutProfileInput = {
   mfaMethods?: Prisma.UserMfaMethodCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutUserInput
 }
 
@@ -1283,6 +1477,7 @@ export type UserUncheckedCreateWithoutProfileInput = {
   mfaMethods?: Prisma.UserMfaMethodUncheckedCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1336,6 +1531,7 @@ export type UserUpdateWithoutProfileInput = {
   mfaMethods?: Prisma.UserMfaMethodUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutUserNestedInput
 }
 
@@ -1373,6 +1569,7 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   mfaMethods?: Prisma.UserMfaMethodUncheckedUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUncheckedUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1410,6 +1607,7 @@ export type UserCreateWithoutSessionsInput = {
   mfaMethods?: Prisma.UserMfaMethodCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutUserInput
 }
 
@@ -1447,6 +1645,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   mfaMethods?: Prisma.UserMfaMethodUncheckedCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1500,6 +1699,7 @@ export type UserUpdateWithoutSessionsInput = {
   mfaMethods?: Prisma.UserMfaMethodUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutUserNestedInput
 }
 
@@ -1537,6 +1737,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   mfaMethods?: Prisma.UserMfaMethodUncheckedUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUncheckedUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1574,6 +1775,7 @@ export type UserCreateWithoutMfaMethodsInput = {
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutUserInput
 }
 
@@ -1611,6 +1813,7 @@ export type UserUncheckedCreateWithoutMfaMethodsInput = {
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1664,6 +1867,7 @@ export type UserUpdateWithoutMfaMethodsInput = {
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutUserNestedInput
 }
 
@@ -1701,6 +1905,7 @@ export type UserUncheckedUpdateWithoutMfaMethodsInput = {
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUncheckedUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1738,6 +1943,7 @@ export type UserCreateWithoutOrganizationRolesInput = {
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   mfaMethods?: Prisma.UserMfaMethodCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutUserInput
 }
 
@@ -1775,6 +1981,7 @@ export type UserUncheckedCreateWithoutOrganizationRolesInput = {
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   mfaMethods?: Prisma.UserMfaMethodUncheckedCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1828,6 +2035,7 @@ export type UserUpdateWithoutOrganizationRolesInput = {
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   mfaMethods?: Prisma.UserMfaMethodUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutUserNestedInput
 }
 
@@ -1865,6 +2073,7 @@ export type UserUncheckedUpdateWithoutOrganizationRolesInput = {
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   mfaMethods?: Prisma.UserMfaMethodUncheckedUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUncheckedUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1902,6 +2111,7 @@ export type UserCreateWithoutClaimsInput = {
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   mfaMethods?: Prisma.UserMfaMethodCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditCreateNestedManyWithoutUserInput
 }
 
@@ -1939,6 +2149,7 @@ export type UserUncheckedCreateWithoutClaimsInput = {
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   mfaMethods?: Prisma.UserMfaMethodUncheckedCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1992,6 +2203,7 @@ export type UserUpdateWithoutClaimsInput = {
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   mfaMethods?: Prisma.UserMfaMethodUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutUserNestedInput
 }
 
@@ -2029,6 +2241,7 @@ export type UserUncheckedUpdateWithoutClaimsInput = {
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   mfaMethods?: Prisma.UserMfaMethodUncheckedUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -2067,6 +2280,7 @@ export type UserCreateWithoutAuthorizationAuditsInput = {
   mfaMethods?: Prisma.UserMfaMethodCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuthorizationAuditsInput = {
@@ -2104,6 +2318,7 @@ export type UserUncheckedCreateWithoutAuthorizationAuditsInput = {
   mfaMethods?: Prisma.UserMfaMethodUncheckedCreateNestedManyWithoutUserInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   claims?: Prisma.UserClaimUncheckedCreateNestedManyWithoutUserInput
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuthorizationAuditsInput = {
@@ -2157,6 +2372,7 @@ export type UserUpdateWithoutAuthorizationAuditsInput = {
   mfaMethods?: Prisma.UserMfaMethodUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuthorizationAuditsInput = {
@@ -2194,6 +2410,7 @@ export type UserUncheckedUpdateWithoutAuthorizationAuditsInput = {
   mfaMethods?: Prisma.UserMfaMethodUncheckedUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUncheckedUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyTenantInput = {
@@ -2261,6 +2478,7 @@ export type UserUpdateWithoutTenantInput = {
   mfaMethods?: Prisma.UserMfaMethodUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUpdateManyWithoutUserNestedInput
 }
 
@@ -2298,6 +2516,7 @@ export type UserUncheckedUpdateWithoutTenantInput = {
   mfaMethods?: Prisma.UserMfaMethodUncheckedUpdateManyWithoutUserNestedInput
   organizationRoles?: Prisma.UserOrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   claims?: Prisma.UserClaimUncheckedUpdateManyWithoutUserNestedInput
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
   authorizationAudits?: Prisma.AuthorizationAuditUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -2435,6 +2654,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   mfaMethods?: boolean | Prisma.User$mfaMethodsArgs<ExtArgs>
   organizationRoles?: boolean | Prisma.User$organizationRolesArgs<ExtArgs>
   claims?: boolean | Prisma.User$claimsArgs<ExtArgs>
+  employee?: boolean | Prisma.User$employeeArgs<ExtArgs>
   authorizationAudits?: boolean | Prisma.User$authorizationAuditsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -2545,6 +2765,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   mfaMethods?: boolean | Prisma.User$mfaMethodsArgs<ExtArgs>
   organizationRoles?: boolean | Prisma.User$organizationRolesArgs<ExtArgs>
   claims?: boolean | Prisma.User$claimsArgs<ExtArgs>
+  employee?: boolean | Prisma.User$employeeArgs<ExtArgs>
   authorizationAudits?: boolean | Prisma.User$authorizationAuditsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -2564,6 +2785,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     mfaMethods: Prisma.$UserMfaMethodPayload<ExtArgs>[]
     organizationRoles: Prisma.$UserOrganizationRolePayload<ExtArgs>[]
     claims: Prisma.$UserClaimPayload<ExtArgs>[]
+    employee: Prisma.$EmployeePayload<ExtArgs> | null
     authorizationAudits: Prisma.$AuthorizationAuditPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2996,6 +3218,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   mfaMethods<T extends Prisma.User$mfaMethodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mfaMethodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserMfaMethodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   organizationRoles<T extends Prisma.User$organizationRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$organizationRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserOrganizationRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   claims<T extends Prisma.User$claimsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$claimsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  employee<T extends Prisma.User$employeeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$employeeArgs<ExtArgs>>): Prisma.Prisma__EmployeeClient<runtime.Types.Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   authorizationAudits<T extends Prisma.User$authorizationAuditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$authorizationAuditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthorizationAuditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -3568,6 +3791,25 @@ export type User$claimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.UserClaimScalarFieldEnum | Prisma.UserClaimScalarFieldEnum[]
+}
+
+/**
+ * User.employee
+ */
+export type User$employeeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Employee
+   */
+  select?: Prisma.EmployeeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Employee
+   */
+  omit?: Prisma.EmployeeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmployeeInclude<ExtArgs> | null
+  where?: Prisma.EmployeeWhereInput
 }
 
 /**

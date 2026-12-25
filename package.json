@@ -4,23 +4,30 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/banner.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/banner.mjs",
     "build": "prisma generate && next build",
+    "db-seed": "bun run prisma/seed/index.ts",
+    "perm-seed": "bun run prisma/seed/seed-permissions-data-only.ts",
+    "empl": "bun run prisma/seed/seed-employee-data-only.ts",
+    "sql": "bun run prisma/seed/sql-query.ts",
+    "secondary-org": "bun run prisma/seed/seed-secondary-organization-data.ts",
+    "fix-path": "bun run prisma/seed/fix-organization-hierarchy.ts",
+    "seed-exorg": "bun run prisma/seed/seed-external-organization.ts",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
-    "@prisma/adapter-mariadb": "^7.8.0",
-    "@prisma/adapter-pg": "^7.8.0",
-    "@prisma/client": "^7.8.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "bcryptjs": "^3.0.3",
     "bullmq": "^5.77.6",
     "dotenv": "^17.4.2",
     "ioredis": "^5.11.0",
     "jose": "^6.2.3",
-    "jsonwebtoken": "^9.0.3",
-    "next": "16.2.6",
+    "next": "^16.4.6",
     "pg": "^8.21.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -33,15 +40,23 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^20.19.41",
+    "@types/node": "^26.6.11",
     "@types/pg": "^8.20.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.6",
-    "prisma": "^7.8.0",
+    "eslint-config-next": "^16.4.6",
+    "prisma": "^7.10.1",
     "tailwindcss": "^4",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "effect": "^3.22.4"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "msgpackr-extract@3.0.4": true,
+    "prisma@7.10.1": true,
+    "unrs-resolver@1.12.2": true
   }
 }

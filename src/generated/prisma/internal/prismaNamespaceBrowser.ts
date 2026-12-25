@@ -57,6 +57,9 @@ export const ModelName = {
   ResourceClaim: 'ResourceClaim',
   Organization: 'Organization',
   User: 'User',
+  Employee: 'Employee',
+  Position: 'Position',
+  EmployeeOrganizationAssignment: 'EmployeeOrganizationAssignment',
   UserProfile: 'UserProfile',
   UserSession: 'UserSession',
   UserMfaMethod: 'UserMfaMethod',
@@ -216,6 +219,62 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const EmployeeScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  employeeNumber: 'employeeNumber',
+  userId: 'userId',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
+  employmentStatus: 'employmentStatus',
+  hireDate: 'hireDate',
+  terminationDate: 'terminationDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  isDeleted: 'isDeleted'
+} as const
+
+export type EmployeeScalarFieldEnum = (typeof EmployeeScalarFieldEnum)[keyof typeof EmployeeScalarFieldEnum]
+
+
+export const PositionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  title: 'title',
+  description: 'description',
+  grade: 'grade',
+  isActive: 'isActive',
+  isDeleted: 'isDeleted',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PositionScalarFieldEnum = (typeof PositionScalarFieldEnum)[keyof typeof PositionScalarFieldEnum]
+
+
+export const EmployeeOrganizationAssignmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  employeeId: 'employeeId',
+  organizationId: 'organizationId',
+  positionId: 'positionId',
+  isPrimary: 'isPrimary',
+  isActive: 'isActive',
+  isDeleted: 'isDeleted',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  version: 'version'
+} as const
+
+export type EmployeeOrganizationAssignmentScalarFieldEnum = (typeof EmployeeOrganizationAssignmentScalarFieldEnum)[keyof typeof EmployeeOrganizationAssignmentScalarFieldEnum]
 
 
 export const UserProfileScalarFieldEnum = {

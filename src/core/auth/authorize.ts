@@ -6,12 +6,15 @@ import {
   requireAllPermissions,
 } from "@/core/authorization/permission-guard";
 
+import { requireOrganizationScope } from "@/core/authorization/organization-scope-guard";
+
 export async function authorize(
   request: NextRequest,
   options: {
     permission?: string;
     anyPermissions?: string[];
     allPermissions?: string[];
+    organizationId?: string;
   },
 ) {
   const currentUser = await authenticate(request);
@@ -26,6 +29,10 @@ export async function authorize(
 
   if (options.allPermissions?.length) {
     requireAllPermissions(currentUser, options.allPermissions);
+  }
+
+  if (options.organizationId) {
+    requireOrganizationScope(currentUser, options.organizationId);
   }
 
   return currentUser;

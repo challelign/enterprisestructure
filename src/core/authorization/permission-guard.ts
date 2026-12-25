@@ -1,141 +1,84 @@
+import { CurrentUser } from "@/core/auth/types/current-user";
 import { ForbiddenError } from "@/core/errors/forbidden-error";
-
-import { CurrentUser } from "@/core/auth/current-user";
-
-import { Roles, ADMIN_BYPASS_ROLES } from "./roles.constants";
 import { PolicyEngineService } from "@/modules/authorization/services/policy-engine.service";
+import { PolicyContext } from "@/modules/authorization/types/policy-context";
+import { Roles } from "./roles.constants";
 
-// ====================================
-// ONLY SUPER ADMIN BYPASS
-// ====================================
+const policyEngine = new PolicyEngineService();
 
-function hasBypassRole(currentUser: CurrentUser) {
-  return currentUser.roles.some((role) =>
-    ADMIN_BYPASS_ROLES.includes(role as (typeof ADMIN_BYPASS_ROLES)[number]),
-  );
+function hasBypassRole(currentUser: CurrentUser): boolean {
+  return currentUser.roles.includes(Roles.SUPER_ADMIN);
 }
 
-// ====================================
-// SINGLE PERMISSION
-// It first checks if the user has any bypass role using hasBypassRole(currentUser). If so, it returns immediately, skipping the permission check.
-
-// It checks if the permission string provided is included in the currentUser.permissions array.
-// ====================================
-export function requirePermission(
+export function hasPermission(
   currentUser: CurrentUser,
   permission: string,
-) {
-  console.log("Current User Roles:", currentUser.roles);
+  context?: PolicyContext,
+): boolean {
+  const policyContext: PolicyContext = {
+    userId: currentUser.userId,
+    tenantId: currentUser.tenantId,
+    ...context,
+  };
 
-  console.log("Current User Permissions:", currentUser.permissions);
-  const policyEngine = new PolicyEngineService();
-
-  if (hasBypassRole(currentUser)) {
-    return;
+  // Explicit DENY blocks everyone, including super_admin.
+  if (
+    policyEngine.hasApplicableDeny(
+      currentUser.permissionGrants,
+      permission,
+      policyContext,
+    )
+  ) {
+    return false;
   }
 
-  // const hasPermission = currentUser.permissions.includes(permission);
-  const hasPermission = policyEngine.evaluate(
+  // Only super_admin bypasses missing ALLOW permissions.
+  if (hasBypassRole(currentUser)) {
+    return true;
+  }
+
+  // Other users require an applicable ALLOW.
+  return policyEngine.evaluate(
     currentUser.permissionGrants,
     permission,
+    policyContext,
   );
-
-  if (!hasPermission) {
-    throw new ForbiddenError(`Missing permission: ${permission}`);
-  }
 }
 
-// ====================================
-// ANY PERMISSION
-// It takes an array of permissions. It uses the some array method to check if the user has any of the permissions in the provided array. If currentUser.permissions includes at least one of the items in permissions, hasPermission is true.
-// ====================================
-
-export function requireAnyPermission(
-  currentUser: CurrentUser,
-  permissions: string[],
-) {
-  if (hasBypassRole(currentUser)) {
-    return;
-  }
-
-  const hasPermission = permissions.some((permission) =>
-    currentUser.permissions.includes(permission),
-  );
-
-  if (!hasPermission) {
-    throw new ForbiddenError("Missing required permissions");
-  }
-}
-
-// ====================================
-// ALL PERMISSIONS
-// It takes an array of permissions. It uses the every array method to verify that all of the permissions in the provided array are present in currentUser.permissions. If even one is missing, hasAllPermissions will evaluate to false.
-// ====================================
-
-export function requireAllPermissions(
-  currentUser: CurrentUser,
-  permissions: string[],
-) {
-  if (hasBypassRole(currentUser)) {
-    return;
-  }
-
-  const hasAllPermissions = permissions.every((permission) =>
-    currentUser.permissions.includes(permission),
-  );
-
-  if (!hasAllPermissions) {
-    throw new ForbiddenError("Missing required permissions");
-  }
-}
-
-/*
 export function requirePermission(
   currentUser: CurrentUser,
   permission: string,
-) {
-  // ONLY SUPER ADMIN BYPASS
-  if (currentUser.roles.includes("super_admin")) {
-    return;
-  }
-
-  const hasPermission = currentUser.permissions.includes(permission);
-
-  if (!hasPermission) {
+  context?: PolicyContext,
+): void {
+  if (!hasPermission(currentUser, permission, context)) {
     throw new ForbiddenError(`Missing permission: ${permission}`);
   }
 }
+
 export function requireAnyPermission(
   currentUser: CurrentUser,
   permissions: string[],
-) {
-  if (currentUser.roles.includes("super_admin")) {
-    return;
-  }
-
-  const hasPermission = permissions.some((permission) =>
-    currentUser.permissions.includes(permission),
+  context?: PolicyContext,
+): void {
+  const hasAny = permissions.some((permission) =>
+    hasPermission(currentUser, permission, context),
   );
 
-  if (!hasPermission) {
+  if (!hasAny) {
     throw new ForbiddenError("Missing required permissions");
   }
 }
+
 export function requireAllPermissions(
   currentUser: CurrentUser,
   permissions: string[],
-) {
-  if (currentUser.roles.includes("super_admin")) {
-    return;
-  }
-
-  const hasAllPermissions = permissions.every((permission) =>
-    currentUser.permissions.includes(permission),
+  context?: PolicyContext,
+): void {
+  const hasAll = permissions.every((permission) =>
+    hasPermission(currentUser, permission, context),
   );
 
-  if (!hasAllPermissions) {
+  if (!hasAll) {
     throw new ForbiddenError("Missing required permissions");
   }
 }
-
-*/

@@ -1,39 +1,38 @@
+
 import { PermissionGrant } from "../types/permission-grant";
 import { PolicyContext } from "../types/policy-context";
 
 export class PolicyEngineService {
+  hasApplicableDeny(
+    grants: PermissionGrant[],
+    permissionKey: string,
+    context?: PolicyContext,
+  ): boolean {
+    return grants.some(
+      (grant) =>
+        grant.permissionKey === permissionKey &&
+        grant.effect === "DENY" &&
+        this.evaluateConditions(grant.conditions, context),
+    );
+  }
+
   evaluate(
     grants: PermissionGrant[],
     permissionKey: string,
     context?: PolicyContext,
   ): boolean {
-    const matchingGrants = grants.filter(
-      (grant) => grant.permissionKey === permissionKey,
-    );
-
-    if (matchingGrants.length === 0) {
+    // An applicable DENY always overrides every ALLOW.
+    if (this.hasApplicableDeny(grants, permissionKey, context)) {
       return false;
     }
 
-    // DENY always wins
-    const hasDeny = matchingGrants.some(
+    // At least one applicable ALLOW is required.
+    return grants.some(
       (grant) =>
-        grant.effect === "DENY" &&
-        this.evaluateConditions(grant.conditions, context),
-    );
-
-    if (hasDeny) {
-      return false;
-    }
-
-    // At least one valid ALLOW
-    const hasAllow = matchingGrants.some(
-      (grant) =>
+        grant.permissionKey === permissionKey &&
         grant.effect === "ALLOW" &&
         this.evaluateConditions(grant.conditions, context),
     );
-
-    return hasAllow;
   }
 
   private evaluateConditions(
@@ -46,7 +45,6 @@ export class PolicyEngineService {
 
     const policy = conditions as Record<string, any>;
 
-    // Organization restriction
     if (
       policy.organizationId &&
       policy.organizationId !== context?.organizationId
@@ -54,23 +52,22 @@ export class PolicyEngineService {
       return false;
     }
 
-    // Region restriction
     if (policy.regionId && policy.regionId !== context?.regionId) {
       return false;
     }
 
-    // Zone restriction
     if (policy.zoneId && policy.zoneId !== context?.zoneId) {
       return false;
     }
 
-    // Woreda restriction
     if (policy.woredaId && policy.woredaId !== context?.woredaId) {
       return false;
     }
 
-    // Resource owner restriction
-    if (policy.ownerOnly && context?.resourceOwnerId !== context?.userId) {
+    if (
+      policy.ownerOnly &&
+      context?.resourceOwnerId !== context?.userId
+    ) {
       return false;
     }
 

@@ -48,6 +48,21 @@ export type Organization = Prisma.OrganizationModel
  */
 export type User = Prisma.UserModel
 /**
+ * Model Employee
+ * 
+ */
+export type Employee = Prisma.EmployeeModel
+/**
+ * Model Position
+ * 
+ */
+export type Position = Prisma.PositionModel
+/**
+ * Model EmployeeOrganizationAssignment
+ * 
+ */
+export type EmployeeOrganizationAssignment = Prisma.EmployeeOrganizationAssignmentModel
+/**
  * Model UserProfile
  * 
  */
