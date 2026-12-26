@@ -27,20 +27,58 @@ export class AuthRepository {
   }
 
   async findUserByEmail(email: string) {
-    return prisma.user.findUnique({
-      where: { email },
+    return prisma.user.findFirst({
+      where: {
+        email,
+        isDeleted: false,
+        tenant: {
+          isActive: true,
+        },
+      },
       include: {
         tenant: true,
         profile: true,
         organizationRoles: {
           where: {
             isActive: true,
+            OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+            organization: {
+              isActive: true,
+              isDeleted: false,
+            },
+            role: {
+              isActive: true,
+              isDeleted: false,
+            },
           },
           include: {
             role: true,
             organization: true,
           },
         },
+      },
+    });
+  }
+
+  // refresh-user validation method
+  async findActiveUserForRefresh(userId: string, tenantId: string) {
+    return prisma.user.findFirst({
+      where: {
+        id: userId,
+        tenantId,
+        isActive: true,
+        isDeleted: false,
+        isLocked: false,
+        accountStatus: "ACTIVE",
+        tenant: {
+          is: {
+            isActive: true,
+          },
+        },
+      },
+      select: {
+        id: true,
+        tenantId: true,
       },
     });
   }

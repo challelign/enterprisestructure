@@ -31,6 +31,7 @@
 //     return errorResponse("Internal Server Error", 500);
 //   }
 // }
+
 import { errors } from "jose";
 import { ZodError } from "zod";
 import { errorResponse, successResponse } from "./api-response";
@@ -41,10 +42,8 @@ export async function apiHandler(callback: () => Promise<any>) {
     const result = await callback();
 
     return successResponse(result);
-  } catch (error: any) {
-    // console.error("API ERROR:", error);
-    ErrorLogger.error("Unhandled API Error", error);
-    // Zod validation
+  } catch (error: unknown) {
+    // Zod validation errors
     if (error instanceof ZodError) {
       return errorResponse("Validation failed", 422, error.flatten());
     }
@@ -59,21 +58,27 @@ export async function apiHandler(callback: () => Promise<any>) {
       return errorResponse("Invalid token", 401);
     }
 
-    // Any other JOSE error
+    // Other JOSE errors
     if (error instanceof errors.JOSEError) {
       return errorResponse("Unauthorized", 401);
     }
 
-    // ✅ STRUCTURAL CHECK (THIS IS THE FIX)
-    if (error && typeof error === "object" && "statusCode" in error) {
+    // Application errors
+    if (
+      error instanceof Error &&
+      "statusCode" in error &&
+      typeof error.statusCode === "number"
+    ) {
       return errorResponse(
-        (error as any).message,
-        (error as any).statusCode,
-        (error as any).errors,
+        error.message,
+        error.statusCode,
+        "errors" in error ? error.errors : undefined,
       );
     }
 
-    // fallback
+    // Unexpected errors
+    ErrorLogger.error("Unhandled API Error", error);
+
     return errorResponse("Internal Server Error", 500);
   }
 }
