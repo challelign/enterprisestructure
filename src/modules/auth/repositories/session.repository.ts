@@ -25,19 +25,14 @@ export class SessionRepository {
     });
   }
 
-  async findByRefreshTokenHash(refreshTokenHash: string) {
-    return prisma.userSession.findFirst({
-      where: {
-        refreshTokenHash,
-        isActive: true,
-      },
-    });
-  }
-
-  async revoke(sessionId: string) {
-    return prisma.userSession.update({
+  async revoke(sessionId: string, userId: string, tenantId: string) {
+    return prisma.userSession.updateMany({
       where: {
         id: sessionId,
+        userId,
+        tenantId,
+        isActive: true,
+        revokedAt: null,
       },
       data: {
         isActive: false,
@@ -46,12 +41,13 @@ export class SessionRepository {
       },
     });
   }
-
-  async revokeAllUserSessions(userId: string) {
+  async revokeAllUserSessions(userId: string, tenantId: string) {
     return prisma.userSession.updateMany({
       where: {
-        userId, 
+        userId,
+        tenantId,
         isActive: true,
+        revokedAt: null,
       },
       data: {
         isActive: false,
@@ -61,14 +57,71 @@ export class SessionRepository {
     });
   }
 
-  async updateRefreshToken(sessionId: string, refreshTokenHash: string) {
-    return prisma.userSession.update({
+  async findValidRefreshSession(
+    refreshTokenHash: string,
+    userId: string,
+    tenantId: string,
+  ) {
+    return prisma.userSession.findFirst({
+      where: {
+        refreshTokenHash,
+        userId,
+        tenantId,
+        isActive: true,
+        expiresAt: {
+          gt: new Date(),
+        },
+        revokedAt: null,
+      },
+    });
+  }
+
+  async rotateRefreshToken(
+    sessionId: string,
+    userId: string,
+    tenantId: string,
+    oldRefreshTokenHash: string,
+    newRefreshTokenHash: string,
+    newAccessTokenHash: string,
+  ) {
+    return prisma.userSession.updateMany({
       where: {
         id: sessionId,
+        userId,
+        tenantId,
+        refreshTokenHash: oldRefreshTokenHash,
+        isActive: true,
+        expiresAt: {
+          gt: new Date(),
+        },
+        revokedAt: null,
       },
       data: {
-        refreshTokenHash,
+        refreshTokenHash: newRefreshTokenHash,
+        sessionTokenHash: newAccessTokenHash,
         lastActivityAt: new Date(),
+      },
+    });
+  }
+
+  async findActiveAccessSession(
+    accessTokenHash: string,
+    userId: string,
+    tenantId: string,
+  ) {
+    return prisma.userSession.findFirst({
+      where: {
+        sessionTokenHash: accessTokenHash,
+        userId,
+        tenantId,
+        isActive: true,
+        expiresAt: {
+          gt: new Date(),
+        },
+        revokedAt: null,
+      },
+      select: {
+        id: true,
       },
     });
   }

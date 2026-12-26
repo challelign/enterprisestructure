@@ -44,10 +44,6 @@ export class AuthService {
 
     const location = await this.geoLocationService.lookup(context.ipAddress);
 
-    // if (!tenant) {
-    //   throw new UnauthorizedError("Tenant not found");
-    // }
-
     const user = await this.repo.findUserByEmail(email);
     if (!user) {
       AuthLogger.loginFailed(email, "User not found");
@@ -66,12 +62,12 @@ export class AuthService {
       throw new UnauthorizedError("Invalid credentials");
     }
 
-    // const tenant = await this.repo.findTenantById(user.tenantId);
-    // if (!tenant) {
-    //   throw new UnauthorizedError("Tenant not found");
-    // }
+    if (!user.tenant || !user.tenant.isActive) {
+      throw new UnauthorizedError("Account disabled");
+    }
+
     if (!user.isActive) {
-       await this.safeAudit({
+      await this.safeAudit({
         tenantId: "unknown",
         actionType: AuditActionType.LOGIN,
         granted: false,
@@ -214,10 +210,43 @@ export class AuthService {
     });
 
     AuthLogger.loginSuccess(user.id, user.email);
-    return {
+    /*   return {
       accessToken,
       refreshToken,
       user,
+    };*/
+    // the user object returned here is a simplified version of the user data,
+    // excluding sensitive information like passwordHash.
+    // It includes the user's basic details and their organization roles, which are mapped to include relevant role and organization information.
+    return {
+      accessToken,
+      refreshToken,
+      user: {
+        id: user.id,
+        tenantId: user.tenantId,
+        username: user.username,
+        email: user.email,
+        phoneNumber: user.phoneNumber,
+        userType: user.userType,
+        accountStatus: user.accountStatus,
+        mustChangePassword: user.mustChangePassword,
+        organizationRoles: user.organizationRoles.map((assignment) => ({
+          id: assignment.id,
+          organizationId: assignment.organizationId,
+          roleId: assignment.roleId,
+          isPrimary: assignment.isPrimary,
+          role: {
+            id: assignment.role.id,
+            name: assignment.role.name,
+            roleKey: assignment.role.roleKey,
+          },
+          organization: {
+            id: assignment.organization.id,
+            name: assignment.organization.name,
+            code: assignment.organization.code,
+          },
+        })),
+      },
     };
   }
 
@@ -226,22 +255,44 @@ export class AuthService {
 
     const hashedToken = hashToken(refreshToken);
 
-    const session = await this.sessionRepo.findByRefreshTokenHash(hashedToken);
+    const session = await this.sessionRepo.findValidRefreshSession(
+      hashedToken,
+      payload.userId,
+      payload.tenantId,
+    );
 
     if (!session) {
       await this.safeAudit({
-        tenantId: "unknown",
-
+        tenantId: payload.tenantId,
+        userId: payload.userId,
         actionType: AuditActionType.LOGIN,
-
         granted: false,
-
-        reason: "Refresh token expired",
+        reason: "Invalid, expired, or revoked refresh session",
       });
 
       throw new UnauthorizedError("Session expired");
     }
 
+    // Even if a refresh token is valid and its session is active, the refresh must fail when the account or tenant is no longer active.
+
+    const user = await this.repo.findActiveUserForRefresh(
+      payload.userId,
+      payload.tenantId,
+    );
+
+    if (!user) {
+      await this.safeAudit({
+        tenantId: payload.tenantId,
+        userId: payload.userId,
+        actionType: AuditActionType.LOGIN,
+        granted: false,
+        reason: "User account is no longer active",
+      });
+
+      throw new UnauthorizedError("Account is disabled");
+    }
+
+    // Generate replacement tokens
     const newAccessToken = await this.jwtService.generateAccessToken({
       userId: payload.userId,
       tenantId: payload.tenantId,
@@ -252,10 +303,30 @@ export class AuthService {
       tenantId: payload.tenantId,
     });
 
-    await this.sessionRepo.updateRefreshToken(
+    // Rotate refresh token
+    // count: 1 means rotation succeeded.
+    // count: 0 means the old token was already rotated, revoked, expired, or otherwise invalid.
+
+    const rotation = await this.sessionRepo.rotateRefreshToken(
       session.id,
+      payload.userId,
+      payload.tenantId,
+      hashedToken,
       hashToken(newRefreshToken),
+      hashToken(newAccessToken),
     );
+
+    if (rotation.count !== 1) {
+      await this.safeAudit({
+        tenantId: session.tenantId,
+        userId: session.userId,
+        actionType: AuditActionType.LOGIN,
+        granted: false,
+        reason: "Refresh token rotation failed or token already used",
+      });
+
+      throw new UnauthorizedError("Session expired");
+    }
 
     await this.safeAudit({
       tenantId: session.tenantId,
@@ -263,8 +334,8 @@ export class AuthService {
       actionType: AuditActionType.LOGIN,
       granted: true,
       reason: "Token refreshed",
-      ipAddress: session?.ipAddress,
-      userAgent: session?.userAgent,
+      ipAddress: session.ipAddress,
+      userAgent: session.userAgent,
       metadata: {
         browser: session.browser,
         operatingSystem: session.operatingSystem,
@@ -280,29 +351,19 @@ export class AuthService {
       refreshToken: newRefreshToken,
     };
   }
-  async logout(sessionId: string) {
-    const session = await this.sessionRepo.revoke(sessionId);
+  async logout(sessionId: string, userId: string, tenantId: string) {
+    const result = await this.sessionRepo.revoke(sessionId, userId, tenantId);
 
-    if (!session) {
-      throw new UnauthorizedError("Session not found");
+    if (result.count !== 1) {
+      throw new UnauthorizedError("Session not found or already revoked");
     }
 
     await this.safeAudit({
-      tenantId: session.tenantId,
-      userId: session.userId,
+      tenantId,
+      userId,
       actionType: AuditActionType.LOGOUT,
       granted: true,
       reason: "User logout",
-      ipAddress: session?.ipAddress,
-      userAgent: session?.userAgent,
-      metadata: {
-        browser: session.browser,
-        operatingSystem: session.operatingSystem,
-        deviceName: session.deviceName,
-        deviceType: session.deviceType,
-        country: session.country,
-        city: session.city,
-      },
     });
 
     return {
@@ -312,19 +373,26 @@ export class AuthService {
   }
 
   async logoutAllDevices(userId: string, tenantId: string) {
-    await this.sessionRepo.revokeAllUserSessions(userId);
+    const result = await this.sessionRepo.revokeAllUserSessions(
+      userId,
+      tenantId,
+    );
 
     await this.safeAudit({
       tenantId,
       userId,
-      actionType: "LOGOUT",
+      actionType: AuditActionType.LOGOUT,
       granted: true,
       reason: "Logout all devices",
+      metadata: {
+        revokedSessionCount: result.count,
+      },
     });
 
     return {
       success: true,
       message: "All devices logged out",
+      revokedSessionCount: result.count,
     };
   }
 }

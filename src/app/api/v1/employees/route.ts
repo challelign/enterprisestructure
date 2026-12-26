@@ -35,6 +35,22 @@ const createEmployeeWithAssignmentSchema = createEmployeeSchema
 /**
  * GET /api/v1/employees
  * List employees visible within the authenticated user's scope.
+ GET /api/v1/employees
+        |
+        v
+apiHandler()
+        |
+        v
+authorize()
+        |
+        v
+authenticate()
+        |
+        v
+Read Authorization header
+        |
+        v
+Validate Bearer format
  */
 export async function GET(request: NextRequest) {
   return apiHandler(async () => {
