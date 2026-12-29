@@ -1,4 +1,5 @@
 import { prisma } from "@/core/database/prisma";
+import { Prisma } from "@/generated/prisma/client";
 /*
 Login
  ↓
@@ -19,7 +20,7 @@ Logout
 Revoke Session
 */
 export class SessionRepository {
-  async create(data: any) {
+  async create(data: Prisma.UserSessionUncheckedCreateInput) {
     return prisma.userSession.create({
       data,
     });
@@ -76,6 +77,8 @@ export class SessionRepository {
     });
   }
 
+  // Only one request can successfully replace the original refresh-token hash.
+  // The second request finds that the old hash no longer matches and is rejected
   async rotateRefreshToken(
     sessionId: string,
     userId: string,
@@ -84,6 +87,7 @@ export class SessionRepository {
     newRefreshTokenHash: string,
     newAccessTokenHash: string,
   ) {
+    // atomic database update
     return prisma.userSession.updateMany({
       where: {
         id: sessionId,
@@ -122,6 +126,28 @@ export class SessionRepository {
       },
       select: {
         id: true,
+      },
+    });
+  }
+
+  async revokeSession(
+    sessionId: string,
+    userId: string,
+    tenantId: string,
+    reason: string,
+  ) {
+    return prisma.userSession.updateMany({
+      where: {
+        id: sessionId,
+        userId,
+        tenantId,
+        isActive: true,
+        revokedAt: null,
+      },
+      data: {
+        isActive: false,
+        revokedAt: new Date(),
+        revokedReason: reason,
       },
     });
   }

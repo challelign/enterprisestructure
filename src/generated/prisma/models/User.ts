@@ -462,6 +462,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   username?: string
   email?: string
+  id_tenantId?: Prisma.UserIdTenantIdCompoundUniqueInput
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -499,7 +500,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   claims?: Prisma.UserClaimListRelationFilter
   employee?: Prisma.XOR<Prisma.EmployeeNullableScalarRelationFilter, Prisma.EmployeeWhereInput> | null
   authorizationAudits?: Prisma.AuthorizationAuditListRelationFilter
-}, "id" | "username" | "email">
+}, "id" | "username" | "email" | "id_tenantId">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -832,6 +833,11 @@ export type UserListRelationFilter = {
 
 export type UserOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type UserIdTenantIdCompoundUniqueInput = {
+  id: string
+  tenantId: string
 }
 
 export type UserCountOrderByAggregateInput = {

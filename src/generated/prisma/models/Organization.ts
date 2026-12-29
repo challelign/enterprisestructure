@@ -499,6 +499,7 @@ export type OrganizationOrderByWithRelationInput = {
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   code?: string
+  id_tenantId?: Prisma.OrganizationIdTenantIdCompoundUniqueInput
   AND?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
   OR?: Prisma.OrganizationWhereInput[]
   NOT?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
@@ -540,7 +541,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   userOrganizationRoles?: Prisma.UserOrganizationRoleListRelationFilter
   userClaims?: Prisma.UserClaimListRelationFilter
   employeeAssignments?: Prisma.EmployeeOrganizationAssignmentListRelationFilter
-}, "id" | "code">
+}, "id" | "code" | "id_tenantId">
 
 export type OrganizationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -905,6 +906,11 @@ export type OrganizationOrderByRelationAggregateInput = {
 export type OrganizationNullableScalarRelationFilter = {
   is?: Prisma.OrganizationWhereInput | null
   isNot?: Prisma.OrganizationWhereInput | null
+}
+
+export type OrganizationIdTenantIdCompoundUniqueInput = {
+  id: string
+  tenantId: string
 }
 
 export type OrganizationCountOrderByAggregateInput = {
@@ -1478,7 +1484,6 @@ export type OrganizationCreateWithoutParentInput = {
 
 export type OrganizationUncheckedCreateWithoutParentInput = {
   id?: string
-  tenantId: string
   name: string
   code: string
   displayName?: string | null
@@ -2489,7 +2494,6 @@ export type OrganizationUncheckedUpdateManyWithoutTenantInput = {
 
 export type OrganizationCreateManyParentInput = {
   id?: string
-  tenantId: string
   name: string
   code: string
   displayName?: string | null
@@ -2564,7 +2568,6 @@ export type OrganizationUpdateWithoutParentInput = {
 
 export type OrganizationUncheckedUpdateWithoutParentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2604,7 +2607,6 @@ export type OrganizationUncheckedUpdateWithoutParentInput = {
 
 export type OrganizationUncheckedUpdateManyWithoutParentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null

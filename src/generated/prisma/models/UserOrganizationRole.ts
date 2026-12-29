@@ -305,7 +305,6 @@ export type UserOrganizationRoleScalarWhereWithAggregatesInput = {
 
 export type UserOrganizationRoleCreateInput = {
   id?: string
-  tenantId: string
   isPrimary?: boolean
   isActive?: boolean
   assignedAt?: Date | string
@@ -333,7 +332,6 @@ export type UserOrganizationRoleUncheckedCreateInput = {
 
 export type UserOrganizationRoleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -375,7 +373,6 @@ export type UserOrganizationRoleCreateManyInput = {
 
 export type UserOrganizationRoleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -582,7 +579,6 @@ export type UserOrganizationRoleUncheckedUpdateManyWithoutRoleNestedInput = {
 
 export type UserOrganizationRoleCreateWithoutOrganizationInput = {
   id?: string
-  tenantId: string
   isPrimary?: boolean
   isActive?: boolean
   assignedAt?: Date | string
@@ -595,7 +591,6 @@ export type UserOrganizationRoleCreateWithoutOrganizationInput = {
 
 export type UserOrganizationRoleUncheckedCreateWithoutOrganizationInput = {
   id?: string
-  tenantId: string
   userId: string
   roleId: string
   isPrimary?: boolean
@@ -651,7 +646,6 @@ export type UserOrganizationRoleScalarWhereInput = {
 
 export type UserOrganizationRoleCreateWithoutUserInput = {
   id?: string
-  tenantId: string
   isPrimary?: boolean
   isActive?: boolean
   assignedAt?: Date | string
@@ -664,7 +658,6 @@ export type UserOrganizationRoleCreateWithoutUserInput = {
 
 export type UserOrganizationRoleUncheckedCreateWithoutUserInput = {
   id?: string
-  tenantId: string
   organizationId: string
   roleId: string
   isPrimary?: boolean
@@ -703,7 +696,6 @@ export type UserOrganizationRoleUpdateManyWithWhereWithoutUserInput = {
 
 export type UserOrganizationRoleCreateWithoutRoleInput = {
   id?: string
-  tenantId: string
   isPrimary?: boolean
   isActive?: boolean
   assignedAt?: Date | string
@@ -716,7 +708,6 @@ export type UserOrganizationRoleCreateWithoutRoleInput = {
 
 export type UserOrganizationRoleUncheckedCreateWithoutRoleInput = {
   id?: string
-  tenantId: string
   userId: string
   organizationId: string
   isPrimary?: boolean
@@ -755,7 +746,6 @@ export type UserOrganizationRoleUpdateManyWithWhereWithoutRoleInput = {
 
 export type UserOrganizationRoleCreateManyOrganizationInput = {
   id?: string
-  tenantId: string
   userId: string
   roleId: string
   isPrimary?: boolean
@@ -768,7 +758,6 @@ export type UserOrganizationRoleCreateManyOrganizationInput = {
 
 export type UserOrganizationRoleUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -781,7 +770,6 @@ export type UserOrganizationRoleUpdateWithoutOrganizationInput = {
 
 export type UserOrganizationRoleUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -794,7 +782,6 @@ export type UserOrganizationRoleUncheckedUpdateWithoutOrganizationInput = {
 
 export type UserOrganizationRoleUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -807,7 +794,6 @@ export type UserOrganizationRoleUncheckedUpdateManyWithoutOrganizationInput = {
 
 export type UserOrganizationRoleCreateManyUserInput = {
   id?: string
-  tenantId: string
   organizationId: string
   roleId: string
   isPrimary?: boolean
@@ -820,7 +806,6 @@ export type UserOrganizationRoleCreateManyUserInput = {
 
 export type UserOrganizationRoleUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -833,7 +818,6 @@ export type UserOrganizationRoleUpdateWithoutUserInput = {
 
 export type UserOrganizationRoleUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -846,7 +830,6 @@ export type UserOrganizationRoleUncheckedUpdateWithoutUserInput = {
 
 export type UserOrganizationRoleUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -859,7 +842,6 @@ export type UserOrganizationRoleUncheckedUpdateManyWithoutUserInput = {
 
 export type UserOrganizationRoleCreateManyRoleInput = {
   id?: string
-  tenantId: string
   userId: string
   organizationId: string
   isPrimary?: boolean
@@ -872,7 +854,6 @@ export type UserOrganizationRoleCreateManyRoleInput = {
 
 export type UserOrganizationRoleUpdateWithoutRoleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -885,7 +866,6 @@ export type UserOrganizationRoleUpdateWithoutRoleInput = {
 
 export type UserOrganizationRoleUncheckedUpdateWithoutRoleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -898,7 +878,6 @@ export type UserOrganizationRoleUncheckedUpdateWithoutRoleInput = {
 
 export type UserOrganizationRoleUncheckedUpdateManyWithoutRoleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean

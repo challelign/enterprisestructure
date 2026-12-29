@@ -1,4 +1,9 @@
+import { Prisma } from "@/generated/prisma/browser";
 import { AuditActionType } from "@/generated/prisma/enums";
+
+export type AuditPayload = Prisma.AuthorizationAuditUncheckedCreateInput;
+
+/*
 
 export interface AuditPayload {
   tenantId: string;
@@ -14,3 +19,5 @@ export interface AuditPayload {
   organizationId?: string | null;
   metadata?: {} | Record<string, unknown>;
 }
+
+*/

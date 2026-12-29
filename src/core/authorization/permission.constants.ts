@@ -37,4 +37,6 @@ export const Permissions = {
   EMPLOYEE_ASSIGNMENT_READ: "employee_assignment.read",
   EMPLOYEE_ASSIGNMENT_UPDATE: "employee_assignment.update",
   EMPLOYEE_ASSIGNMENT_END: "employee_assignment.end",
+  // Audit
+  AUDIT_READ: "audit.read",
 } as const;

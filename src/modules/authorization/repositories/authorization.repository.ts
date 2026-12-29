@@ -1,4 +1,3 @@
-
 import { prisma } from "@/core/database/prisma";
 
 export class AuthorizationRepository {
