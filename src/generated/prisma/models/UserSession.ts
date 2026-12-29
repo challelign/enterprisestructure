@@ -398,7 +398,6 @@ export type UserSessionScalarWhereWithAggregatesInput = {
 
 export type UserSessionCreateInput = {
   id?: string
-  tenantId: string
   sessionTokenHash: string
   refreshTokenHash?: string | null
   ipAddress?: string | null
@@ -442,7 +441,6 @@ export type UserSessionUncheckedCreateInput = {
 
 export type UserSessionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   sessionTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -508,7 +506,6 @@ export type UserSessionCreateManyInput = {
 
 export type UserSessionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   sessionTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -669,7 +666,6 @@ export type UserSessionUncheckedUpdateManyWithoutUserNestedInput = {
 
 export type UserSessionCreateWithoutUserInput = {
   id?: string
-  tenantId: string
   sessionTokenHash: string
   refreshTokenHash?: string | null
   ipAddress?: string | null
@@ -690,7 +686,6 @@ export type UserSessionCreateWithoutUserInput = {
 
 export type UserSessionUncheckedCreateWithoutUserInput = {
   id?: string
-  tenantId: string
   sessionTokenHash: string
   refreshTokenHash?: string | null
   ipAddress?: string | null
@@ -762,7 +757,6 @@ export type UserSessionScalarWhereInput = {
 
 export type UserSessionCreateManyUserInput = {
   id?: string
-  tenantId: string
   sessionTokenHash: string
   refreshTokenHash?: string | null
   ipAddress?: string | null
@@ -783,7 +777,6 @@ export type UserSessionCreateManyUserInput = {
 
 export type UserSessionUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   sessionTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -804,7 +797,6 @@ export type UserSessionUpdateWithoutUserInput = {
 
 export type UserSessionUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   sessionTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -825,7 +817,6 @@ export type UserSessionUncheckedUpdateWithoutUserInput = {
 
 export type UserSessionUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   sessionTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null

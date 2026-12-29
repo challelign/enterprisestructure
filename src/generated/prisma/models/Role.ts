@@ -352,6 +352,7 @@ export type RoleOrderByWithRelationInput = {
 export type RoleWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   roleKey?: string
+  id_tenantId?: Prisma.RoleIdTenantIdCompoundUniqueInput
   AND?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
   OR?: Prisma.RoleWhereInput[]
   NOT?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
@@ -376,7 +377,7 @@ export type RoleWhereUniqueInput = Prisma.AtLeast<{
   inheritedRoles?: Prisma.RoleListRelationFilter
   permissions?: Prisma.RolePermissionListRelationFilter
   userOrganizationRoles?: Prisma.UserOrganizationRoleListRelationFilter
-}, "id" | "roleKey">
+}, "id" | "roleKey" | "id_tenantId">
 
 export type RoleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -598,6 +599,11 @@ export type RoleOrderByRelationAggregateInput = {
 export type RoleNullableScalarRelationFilter = {
   is?: Prisma.RoleWhereInput | null
   isNot?: Prisma.RoleWhereInput | null
+}
+
+export type RoleIdTenantIdCompoundUniqueInput = {
+  id: string
+  tenantId: string
 }
 
 export type RoleCountOrderByAggregateInput = {
@@ -978,7 +984,6 @@ export type RoleCreateWithoutInheritsFromInput = {
 
 export type RoleUncheckedCreateWithoutInheritsFromInput = {
   id?: string
-  tenantId: string
   name: string
   roleKey: string
   description?: string | null
@@ -1386,7 +1391,6 @@ export type RoleUncheckedUpdateManyWithoutTenantInput = {
 
 export type RoleCreateManyInheritsFromInput = {
   id?: string
-  tenantId: string
   name: string
   roleKey: string
   description?: string | null
@@ -1429,7 +1433,6 @@ export type RoleUpdateWithoutInheritsFromInput = {
 
 export type RoleUncheckedUpdateWithoutInheritsFromInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   roleKey?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1452,7 +1455,6 @@ export type RoleUncheckedUpdateWithoutInheritsFromInput = {
 
 export type RoleUncheckedUpdateManyWithoutInheritsFromInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   roleKey?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null

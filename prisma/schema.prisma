@@ -73,6 +73,7 @@ enum AuditActionType {
   DELETE
   LOGIN
   LOGOUT
+  TOKEN_REFRESH
   PERMISSION_CHECK
   ROLE_ASSIGNED
   POLICY_APPLIED
@@ -505,25 +506,22 @@ model UserProfile {
 // ======================================================
 // USER SESSIONS
 // ======================================================
-
 model UserSession {
   id String @id @default(uuid())
 
-  userId String
-  user   User   @relation(fields: [userId], references: [id])
-
+  userId   String
   tenantId String
 
-  sessionTokenHash String
+  user User @relation(fields: [userId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
 
+  sessionTokenHash String
   refreshTokenHash String?
 
   ipAddress String?
   userAgent String?
 
-  deviceName String?
-  deviceType String?
-
+  deviceName      String?
+  deviceType      String?
   browser         String?
   operatingSystem String?
 
@@ -533,17 +531,17 @@ model UserSession {
   isActive Boolean @default(true)
 
   lastActivityAt DateTime?
-
-  expiresAt DateTime
+  expiresAt      DateTime
 
   revokedAt     DateTime?
   revokedReason String?
 
   createdAt DateTime @default(now())
 
-  @@index([userId])
-  @@index([tenantId])
-  @@index([isActive])
+  @@index([userId, tenantId])
+  @@index([tenantId, isActive, expiresAt])
+  @@index([sessionTokenHash])
+  @@index([refreshTokenHash])
 }
 
 // ======================================================

@@ -7,7 +7,6 @@ import { SessionContext } from "../types/session-context";
 import { GeoLocationService } from "./geo-location.service";
 import { parseUserAgent } from "../utils/device-parser";
 import { AuthLogger } from "@/core/logging/auth-logger";
-import { AuthorizationAuditService } from "@/modules/authorization/services/authorization-audit.service";
 import { ErrorLogger } from "@/core/logging/error-logger";
 import { AuditPayload } from "@/modules/authorization/types/audit-payload";
 import { AccountStatus, AuditActionType } from "@/generated/prisma/enums";
@@ -24,7 +23,7 @@ export class AuthService {
   private sessionRepo = new SessionRepository();
   private geoLocationService = new GeoLocationService();
 
-  // private authorizationAuditService = new AuthorizationAuditService();
+  
   private auditService = new AuditService();
   // =====================================
   // SAFE AUDIT HELPER
@@ -265,7 +264,7 @@ export class AuthService {
       await this.safeAudit({
         tenantId: payload.tenantId,
         userId: payload.userId,
-        actionType: AuditActionType.LOGIN,
+        actionType: AuditActionType.TOKEN_REFRESH,
         granted: false,
         reason: "Invalid, expired, or revoked refresh session",
       });
@@ -273,18 +272,25 @@ export class AuthService {
       throw new UnauthorizedError("Session expired");
     }
 
-    // Even if a refresh token is valid and its session is active, the refresh must fail when the account or tenant is no longer active.
-
+    // Reject refresh when the account or tenant is inactive.
     const user = await this.repo.findActiveUserForRefresh(
       payload.userId,
       payload.tenantId,
     );
 
     if (!user) {
+      // Revoke the current session.
+      await this.sessionRepo.revokeSession(
+        session.id,
+        payload.userId,
+        payload.tenantId,
+        "ACCOUNT_DISABLED",
+      );
+
       await this.safeAudit({
         tenantId: payload.tenantId,
         userId: payload.userId,
-        actionType: AuditActionType.LOGIN,
+        actionType: AuditActionType.TOKEN_REFRESH,
         granted: false,
         reason: "User account is no longer active",
       });
@@ -292,7 +298,7 @@ export class AuthService {
       throw new UnauthorizedError("Account is disabled");
     }
 
-    // Generate replacement tokens
+    // Generate replacement tokens.
     const newAccessToken = await this.jwtService.generateAccessToken({
       userId: payload.userId,
       tenantId: payload.tenantId,
@@ -303,10 +309,7 @@ export class AuthService {
       tenantId: payload.tenantId,
     });
 
-    // Rotate refresh token
-    // count: 1 means rotation succeeded.
-    // count: 0 means the old token was already rotated, revoked, expired, or otherwise invalid.
-
+    // Atomically rotate the refresh token.
     const rotation = await this.sessionRepo.rotateRefreshToken(
       session.id,
       payload.userId,
@@ -320,7 +323,7 @@ export class AuthService {
       await this.safeAudit({
         tenantId: session.tenantId,
         userId: session.userId,
-        actionType: AuditActionType.LOGIN,
+        actionType: AuditActionType.TOKEN_REFRESH,
         granted: false,
         reason: "Refresh token rotation failed or token already used",
       });
@@ -328,10 +331,11 @@ export class AuthService {
       throw new UnauthorizedError("Session expired");
     }
 
+    // Record successful token refresh.
     await this.safeAudit({
       tenantId: session.tenantId,
       userId: session.userId,
-      actionType: AuditActionType.LOGIN,
+      actionType: AuditActionType.TOKEN_REFRESH,
       granted: true,
       reason: "Token refreshed",
       ipAddress: session.ipAddress,
@@ -351,6 +355,7 @@ export class AuthService {
       refreshToken: newRefreshToken,
     };
   }
+
   async logout(sessionId: string, userId: string, tenantId: string) {
     const result = await this.sessionRepo.revoke(sessionId, userId, tenantId);
 
