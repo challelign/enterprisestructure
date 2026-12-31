@@ -585,6 +585,7 @@ export type RolePermissionCreateWithoutPermissionInput = {
 
 export type RolePermissionUncheckedCreateWithoutPermissionInput = {
   id?: string
+  tenantId: string
   roleId: string
   effect?: $Enums.PermissionEffect
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -666,6 +667,7 @@ export type RolePermissionUncheckedUpdateManyWithoutRoleInput = {
 
 export type RolePermissionCreateManyPermissionInput = {
   id?: string
+  tenantId: string
   roleId: string
   effect?: $Enums.PermissionEffect
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -688,6 +690,7 @@ export type RolePermissionUpdateWithoutPermissionInput = {
 
 export type RolePermissionUncheckedUpdateWithoutPermissionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   effect?: Prisma.EnumPermissionEffectFieldUpdateOperationsInput | $Enums.PermissionEffect
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -699,6 +702,7 @@ export type RolePermissionUncheckedUpdateWithoutPermissionInput = {
 
 export type RolePermissionUncheckedUpdateManyWithoutPermissionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   effect?: Prisma.EnumPermissionEffectFieldUpdateOperationsInput | $Enums.PermissionEffect
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue

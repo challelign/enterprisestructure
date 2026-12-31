@@ -11,6 +11,7 @@
     "db-seed": "bun run prisma/seed/index.ts",
     "perm-seed": "bun run prisma/seed/seed-permissions-data-only.ts",
     "empl": "bun run prisma/seed/seed-employee-data-only.ts",
+    "tenant": "bun run prisma/seed/tenant.seed.ts",
     "sql": "bun run prisma/seed/sql-query.ts",
     "secondary-org": "bun run prisma/seed/seed-secondary-organization-data.ts",
     "fix-path": "bun run prisma/seed/fix-organization-hierarchy.ts",

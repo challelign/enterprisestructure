@@ -111,9 +111,8 @@ model Tenant {
   positions                       Position[]
   employeeOrganizationAssignments EmployeeOrganizationAssignment[]
 
-  users       User[]
-  roles       Role[]
-  permissions Permission[]
+  users User[]
+  roles Role[]
 
   tenantModules TenantModule[]
   policies      AuthorizationPolicy[]
@@ -199,7 +198,7 @@ model Organization {
   tenant   Tenant @relation(fields: [tenantId], references: [id])
 
   name String
-  code String @unique
+  code String
 
   displayName String?
   description String?
@@ -261,6 +260,7 @@ model Organization {
   userClaims            UserClaim[]
   employeeAssignments   EmployeeOrganizationAssignment[]
 
+  @@unique([tenantId, code])
   @@unique([id, tenantId])
   @@index([tenantId])
   @@index([parentId])
@@ -587,7 +587,7 @@ model Role {
 
   name String
 
-  roleKey String @unique
+  roleKey String
 
   description String?
 
@@ -626,21 +626,16 @@ model Role {
   userOrganizationRoles UserOrganizationRole[]
 
   @@unique([id, tenantId])
-  @@index([tenantId])
-  @@index([roleKey])
+  @@unique([tenantId, roleKey])
   @@index([hierarchyLevel])
-  @@index([inheritsFromId])
+  @@index([inheritsFromId, tenantId])
 }
 
 // ======================================================
 // PERMISSIONS
 // ======================================================
-
 model Permission {
   id String @id @default(uuid())
-
-  tenantId String
-  tenant   Tenant @relation(fields: [tenantId], references: [id])
 
   name String
 
@@ -667,9 +662,6 @@ model Permission {
 
   rolePermissions RolePermission[]
 
-  @@unique([id, tenantId])
-  @@index([tenantId])
-  @@index([permissionKey])
   @@index([resource])
   @@index([action])
 }
@@ -687,7 +679,7 @@ model RolePermission {
   role   Role   @relation(fields: [roleId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
 
   permissionId String
-  permission   Permission @relation(fields: [permissionId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: NoAction, onUpdate: Cascade)
 
   effect PermissionEffect @default(ALLOW)
 
@@ -819,14 +811,13 @@ model AuthorizationPolicy {
 // ======================================================
 // AUTHORIZATION AUDIT
 // ======================================================
-
 model AuthorizationAudit {
   id String @id @default(uuid())
 
   tenantId String
 
   userId String?
-  user   User?   @relation(fields: [userId], references: [id])
+  user   User?   @relation(fields: [userId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
 
   actionType AuditActionType
 
@@ -843,15 +834,14 @@ model AuthorizationAudit {
   userAgent String?
 
   organizationId String?
-
-  organization Organization? @relation(fields: [organizationId], references: [id])
+  organization   Organization? @relation(fields: [organizationId, tenantId], references: [id, tenantId], onDelete: NoAction, onUpdate: Cascade)
 
   metadata Json?
 
   createdAt DateTime @default(now())
 
-  @@index([tenantId])
-  @@index([userId])
-  @@index([resourceType])
-  @@index([createdAt])
+  @@index([tenantId, createdAt])
+  @@index([tenantId, userId, createdAt])
+  @@index([tenantId, resourceType, createdAt])
+  @@index([tenantId, actionType, createdAt])
 }

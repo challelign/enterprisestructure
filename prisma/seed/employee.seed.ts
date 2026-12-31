@@ -1,7 +1,7 @@
 import { prisma } from "./prisma";
 
 export async function seedEmployees(tenantId: string, organizationId: string) {
-  // Find the positions created by seedPositions()
+  // Find positions belonging to this tenant.
   const itPosition = await prisma.position.findFirst({
     where: {
       tenantId,
@@ -20,8 +20,19 @@ export async function seedEmployees(tenantId: string, organizationId: string) {
     },
   });
 
-  if (!itPosition || !hrPosition) {
-    throw new Error("Required seed positions were not found.");
+  const financePosition = await prisma.position.findFirst({
+    where: {
+      tenantId,
+      code: "FIN-OFFICER",
+      isActive: true,
+      isDeleted: false,
+    },
+  });
+
+  if (!itPosition || !hrPosition || !financePosition) {
+    throw new Error(
+      `Required seed positions were not found for tenant ${tenantId}.`,
+    );
   }
 
   const employees = [
@@ -33,7 +44,6 @@ export async function seedEmployees(tenantId: string, organizationId: string) {
       employmentStatus: "ACTIVE" as const,
       hireDate: new Date("2025-01-01T00:00:00.000Z"),
       positionId: itPosition.id,
-      hasInitialAssignment: true,
     },
     {
       employeeNumber: "SEED-EMP-0002",
@@ -43,16 +53,51 @@ export async function seedEmployees(tenantId: string, organizationId: string) {
       employmentStatus: "ACTIVE" as const,
       hireDate: new Date("2025-03-01T00:00:00.000Z"),
       positionId: hrPosition.id,
-      hasInitialAssignment: false,
+    },
+    {
+      employeeNumber: "SEED-EMP-0003",
+      firstName: "Dawit",
+      middleName: "Getachew",
+      lastName: "Tadesse",
+      employmentStatus: "ACTIVE" as const,
+      hireDate: new Date("2025-04-15T00:00:00.000Z"),
+      positionId: itPosition.id,
+    },
+    {
+      employeeNumber: "SEED-EMP-0004",
+      firstName: "Hana",
+      middleName: "Mulu",
+      lastName: "Worku",
+      employmentStatus: "ACTIVE" as const,
+      hireDate: new Date("2025-05-01T00:00:00.000Z"),
+      positionId: hrPosition.id,
+    },
+    {
+      employeeNumber: "SEED-EMP-0005",
+      firstName: "Yohannes",
+      middleName: "Abebe",
+      lastName: "Alemu",
+      employmentStatus: "ACTIVE" as const,
+      hireDate: new Date("2025-06-10T00:00:00.000Z"),
+      positionId: financePosition.id,
+    },
+    {
+      employeeNumber: "SEED-EMP-0006",
+      firstName: "Meron",
+      middleName: "Desta",
+      lastName: "Haile",
+      employmentStatus: "ACTIVE" as const,
+      hireDate: new Date("2025-07-01T00:00:00.000Z"),
+      positionId: financePosition.id,
     },
   ];
 
   const createdEmployees = [];
 
   for (const item of employees) {
-    const { positionId, hasInitialAssignment, ...employeeData } = item;
+    const { positionId, ...employeeData } = item;
 
-    // Find employee, including a previously soft-deleted record.
+    // Find existing employee, including soft-deleted records.
     const existingEmployee = await prisma.employee.findFirst({
       where: {
         tenantId,
@@ -62,7 +107,9 @@ export async function seedEmployees(tenantId: string, organizationId: string) {
 
     const employee = existingEmployee
       ? await prisma.employee.update({
-          where: { id: existingEmployee.id },
+          where: {
+            id: existingEmployee.id,
+          },
           data: {
             ...employeeData,
             isDeleted: false,
@@ -75,31 +122,29 @@ export async function seedEmployees(tenantId: string, organizationId: string) {
           },
         });
 
-    // Create an initial primary assignment only for the first employee.
-    if (hasInitialAssignment) {
-      const existingActiveAssignment =
-        await prisma.employeeOrganizationAssignment.findFirst({
-          where: {
-            tenantId,
-            employeeId: employee.id,
-            isActive: true,
-            isDeleted: false,
-          },
-        });
+    // Create an initial primary assignment if none exists.
+    const existingActiveAssignment =
+      await prisma.employeeOrganizationAssignment.findFirst({
+        where: {
+          tenantId,
+          employeeId: employee.id,
+          isActive: true,
+          isDeleted: false,
+        },
+      });
 
-      if (!existingActiveAssignment) {
-        await prisma.employeeOrganizationAssignment.create({
-          data: {
-            tenantId,
-            employeeId: employee.id,
-            organizationId,
-            positionId,
-            isPrimary: true,
-            isActive: true,
-            startDate: employee.hireDate,
-          },
-        });
-      }
+    if (!existingActiveAssignment) {
+      await prisma.employeeOrganizationAssignment.create({
+        data: {
+          tenantId,
+          employeeId: employee.id,
+          organizationId,
+          positionId,
+          isPrimary: true,
+          isActive: true,
+          startDate: employee.hireDate,
+        },
+      });
     }
 
     createdEmployees.push(employee);

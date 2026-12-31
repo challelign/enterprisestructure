@@ -498,13 +498,14 @@ export type OrganizationOrderByWithRelationInput = {
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  code?: string
+  tenantId_code?: Prisma.OrganizationTenantIdCodeCompoundUniqueInput
   id_tenantId?: Prisma.OrganizationIdTenantIdCompoundUniqueInput
   AND?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
   OR?: Prisma.OrganizationWhereInput[]
   NOT?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
   tenantId?: Prisma.StringFilter<"Organization"> | string
   name?: Prisma.StringFilter<"Organization"> | string
+  code?: Prisma.StringFilter<"Organization"> | string
   displayName?: Prisma.StringNullableFilter<"Organization"> | string | null
   description?: Prisma.StringNullableFilter<"Organization"> | string | null
   parentId?: Prisma.StringNullableFilter<"Organization"> | string | null
@@ -541,7 +542,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   userOrganizationRoles?: Prisma.UserOrganizationRoleListRelationFilter
   userClaims?: Prisma.UserClaimListRelationFilter
   employeeAssignments?: Prisma.EmployeeOrganizationAssignmentListRelationFilter
-}, "id" | "code" | "id_tenantId">
+}, "id" | "tenantId_code" | "id_tenantId">
 
 export type OrganizationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -906,6 +907,11 @@ export type OrganizationOrderByRelationAggregateInput = {
 export type OrganizationNullableScalarRelationFilter = {
   is?: Prisma.OrganizationWhereInput | null
   isNot?: Prisma.OrganizationWhereInput | null
+}
+
+export type OrganizationTenantIdCodeCompoundUniqueInput = {
+  tenantId: string
+  code: string
 }
 
 export type OrganizationIdTenantIdCompoundUniqueInput = {

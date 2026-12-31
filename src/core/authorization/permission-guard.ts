@@ -10,25 +10,26 @@ function hasBypassRole(currentUser: CurrentUser): boolean {
   return currentUser.roles.includes(Roles.SUPER_ADMIN);
 }
 
-export function hasPermission(
+export async function hasPermission(
   currentUser: CurrentUser,
   permission: string,
   context?: PolicyContext,
-): boolean {
+): Promise<boolean> {
   const policyContext: PolicyContext = {
+    ...context,
     userId: currentUser.userId,
     tenantId: currentUser.tenantId,
-    ...context,
+    accessibleOrganizationIds: currentUser.accessibleOrganizationIds,
   };
 
   // Explicit DENY blocks everyone, including super_admin.
-  if (
-    policyEngine.hasApplicableDeny(
-      currentUser.permissionGrants,
-      permission,
-      policyContext,
-    )
-  ) {
+  const hasDeny = await policyEngine.hasApplicableDeny(
+    currentUser.permissionGrants,
+    permission,
+    policyContext,
+  );
+
+  if (hasDeny) {
     return false;
   }
 
@@ -45,40 +46,44 @@ export function hasPermission(
   );
 }
 
-export function requirePermission(
+export async function requirePermission(
   currentUser: CurrentUser,
   permission: string,
   context?: PolicyContext,
-): void {
-  if (!hasPermission(currentUser, permission, context)) {
+): Promise<void> {
+  if (!(await hasPermission(currentUser, permission, context))) {
     throw new ForbiddenError(`Missing permission: ${permission}`);
   }
 }
 
-export function requireAnyPermission(
+export async function requireAnyPermission(
   currentUser: CurrentUser,
   permissions: string[],
   context?: PolicyContext,
-): void {
-  const hasAny = permissions.some((permission) =>
-    hasPermission(currentUser, permission, context),
+): Promise<void> {
+  const results = await Promise.all(
+    permissions.map((permission) =>
+      hasPermission(currentUser, permission, context),
+    ),
   );
 
-  if (!hasAny) {
+  if (!results.some(Boolean)) {
     throw new ForbiddenError("Missing required permissions");
   }
 }
 
-export function requireAllPermissions(
+export async function requireAllPermissions(
   currentUser: CurrentUser,
   permissions: string[],
   context?: PolicyContext,
-): void {
-  const hasAll = permissions.every((permission) =>
-    hasPermission(currentUser, permission, context),
+): Promise<void> {
+  const results = await Promise.all(
+    permissions.map((permission) =>
+      hasPermission(currentUser, permission, context),
+    ),
   );
 
-  if (!hasAll) {
+  if (!results.every(Boolean)) {
     throw new ForbiddenError("Missing required permissions");
   }
 }

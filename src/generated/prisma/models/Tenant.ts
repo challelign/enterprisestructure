@@ -242,7 +242,6 @@ export type TenantWhereInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentListRelationFilter
   users?: Prisma.UserListRelationFilter
   roles?: Prisma.RoleListRelationFilter
-  permissions?: Prisma.PermissionListRelationFilter
   tenantModules?: Prisma.TenantModuleListRelationFilter
   policies?: Prisma.AuthorizationPolicyListRelationFilter
 }
@@ -262,7 +261,6 @@ export type TenantOrderByWithRelationInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentOrderByRelationAggregateInput
   users?: Prisma.UserOrderByRelationAggregateInput
   roles?: Prisma.RoleOrderByRelationAggregateInput
-  permissions?: Prisma.PermissionOrderByRelationAggregateInput
   tenantModules?: Prisma.TenantModuleOrderByRelationAggregateInput
   policies?: Prisma.AuthorizationPolicyOrderByRelationAggregateInput
 }
@@ -285,7 +283,6 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentListRelationFilter
   users?: Prisma.UserListRelationFilter
   roles?: Prisma.RoleListRelationFilter
-  permissions?: Prisma.PermissionListRelationFilter
   tenantModules?: Prisma.TenantModuleListRelationFilter
   policies?: Prisma.AuthorizationPolicyListRelationFilter
 }, "id" | "code">
@@ -335,7 +332,6 @@ export type TenantCreateInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutTenantInput
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyCreateNestedManyWithoutTenantInput
 }
@@ -355,7 +351,6 @@ export type TenantUncheckedCreateInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutTenantInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleUncheckedCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -375,7 +370,6 @@ export type TenantUpdateInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUpdateManyWithoutTenantNestedInput
 }
@@ -395,7 +389,6 @@ export type TenantUncheckedUpdateInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUncheckedUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -595,20 +588,6 @@ export type TenantUpdateOneRequiredWithoutRolesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutRolesInput, Prisma.TenantUpdateWithoutRolesInput>, Prisma.TenantUncheckedUpdateWithoutRolesInput>
 }
 
-export type TenantCreateNestedOneWithoutPermissionsInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutPermissionsInput, Prisma.TenantUncheckedCreateWithoutPermissionsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPermissionsInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneRequiredWithoutPermissionsNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutPermissionsInput, Prisma.TenantUncheckedCreateWithoutPermissionsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPermissionsInput
-  upsert?: Prisma.TenantUpsertWithoutPermissionsInput
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPermissionsInput, Prisma.TenantUpdateWithoutPermissionsInput>, Prisma.TenantUncheckedUpdateWithoutPermissionsInput>
-}
-
 export type TenantCreateNestedOneWithoutPoliciesInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutPoliciesInput, Prisma.TenantUncheckedCreateWithoutPoliciesInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPoliciesInput
@@ -638,7 +617,6 @@ export type TenantCreateWithoutTenantModulesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutTenantInput
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyCreateNestedManyWithoutTenantInput
 }
 
@@ -657,7 +635,6 @@ export type TenantUncheckedCreateWithoutTenantModulesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutTenantInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyUncheckedCreateNestedManyWithoutTenantInput
 }
 
@@ -692,7 +669,6 @@ export type TenantUpdateWithoutTenantModulesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUpdateManyWithoutTenantNestedInput
 }
 
@@ -711,7 +687,6 @@ export type TenantUncheckedUpdateWithoutTenantModulesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUncheckedUpdateManyWithoutTenantNestedInput
 }
 
@@ -729,7 +704,6 @@ export type TenantCreateWithoutOrganizationsInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutTenantInput
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyCreateNestedManyWithoutTenantInput
 }
@@ -748,7 +722,6 @@ export type TenantUncheckedCreateWithoutOrganizationsInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutTenantInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleUncheckedCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -783,7 +756,6 @@ export type TenantUpdateWithoutOrganizationsInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUpdateManyWithoutTenantNestedInput
 }
@@ -802,7 +774,6 @@ export type TenantUncheckedUpdateWithoutOrganizationsInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUncheckedUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -821,7 +792,6 @@ export type TenantCreateWithoutUsersInput = {
   positions?: Prisma.PositionCreateNestedManyWithoutTenantInput
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyCreateNestedManyWithoutTenantInput
 }
@@ -840,7 +810,6 @@ export type TenantUncheckedCreateWithoutUsersInput = {
   positions?: Prisma.PositionUncheckedCreateNestedManyWithoutTenantInput
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleUncheckedCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -875,7 +844,6 @@ export type TenantUpdateWithoutUsersInput = {
   positions?: Prisma.PositionUpdateManyWithoutTenantNestedInput
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUpdateManyWithoutTenantNestedInput
 }
@@ -894,7 +862,6 @@ export type TenantUncheckedUpdateWithoutUsersInput = {
   positions?: Prisma.PositionUncheckedUpdateManyWithoutTenantNestedInput
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUncheckedUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -913,7 +880,6 @@ export type TenantCreateWithoutEmployeesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutTenantInput
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyCreateNestedManyWithoutTenantInput
 }
@@ -932,7 +898,6 @@ export type TenantUncheckedCreateWithoutEmployeesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutTenantInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleUncheckedCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -967,7 +932,6 @@ export type TenantUpdateWithoutEmployeesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUpdateManyWithoutTenantNestedInput
 }
@@ -986,7 +950,6 @@ export type TenantUncheckedUpdateWithoutEmployeesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUncheckedUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -1005,7 +968,6 @@ export type TenantCreateWithoutPositionsInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutTenantInput
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyCreateNestedManyWithoutTenantInput
 }
@@ -1024,7 +986,6 @@ export type TenantUncheckedCreateWithoutPositionsInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutTenantInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleUncheckedCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -1059,7 +1020,6 @@ export type TenantUpdateWithoutPositionsInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUpdateManyWithoutTenantNestedInput
 }
@@ -1078,7 +1038,6 @@ export type TenantUncheckedUpdateWithoutPositionsInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUncheckedUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -1097,7 +1056,6 @@ export type TenantCreateWithoutEmployeeOrganizationAssignmentsInput = {
   positions?: Prisma.PositionCreateNestedManyWithoutTenantInput
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyCreateNestedManyWithoutTenantInput
 }
@@ -1116,7 +1074,6 @@ export type TenantUncheckedCreateWithoutEmployeeOrganizationAssignmentsInput = {
   positions?: Prisma.PositionUncheckedCreateNestedManyWithoutTenantInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleUncheckedCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -1151,7 +1108,6 @@ export type TenantUpdateWithoutEmployeeOrganizationAssignmentsInput = {
   positions?: Prisma.PositionUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUpdateManyWithoutTenantNestedInput
 }
@@ -1170,7 +1126,6 @@ export type TenantUncheckedUpdateWithoutEmployeeOrganizationAssignmentsInput = {
   positions?: Prisma.PositionUncheckedUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUncheckedUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -1189,7 +1144,6 @@ export type TenantCreateWithoutRolesInput = {
   positions?: Prisma.PositionCreateNestedManyWithoutTenantInput
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutTenantInput
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyCreateNestedManyWithoutTenantInput
 }
@@ -1208,7 +1162,6 @@ export type TenantUncheckedCreateWithoutRolesInput = {
   positions?: Prisma.PositionUncheckedCreateNestedManyWithoutTenantInput
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutTenantInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleUncheckedCreateNestedManyWithoutTenantInput
   policies?: Prisma.AuthorizationPolicyUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -1243,7 +1196,6 @@ export type TenantUpdateWithoutRolesInput = {
   positions?: Prisma.PositionUpdateManyWithoutTenantNestedInput
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUpdateManyWithoutTenantNestedInput
 }
@@ -1262,99 +1214,6 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
   positions?: Prisma.PositionUncheckedUpdateManyWithoutTenantNestedInput
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantModules?: Prisma.TenantModuleUncheckedUpdateManyWithoutTenantNestedInput
-  policies?: Prisma.AuthorizationPolicyUncheckedUpdateManyWithoutTenantNestedInput
-}
-
-export type TenantCreateWithoutPermissionsInput = {
-  id?: string
-  name: string
-  code: string
-  isActive?: boolean
-  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  version?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  organizations?: Prisma.OrganizationCreateNestedManyWithoutTenantInput
-  employees?: Prisma.EmployeeCreateNestedManyWithoutTenantInput
-  positions?: Prisma.PositionCreateNestedManyWithoutTenantInput
-  employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutTenantInput
-  users?: Prisma.UserCreateNestedManyWithoutTenantInput
-  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
-  tenantModules?: Prisma.TenantModuleCreateNestedManyWithoutTenantInput
-  policies?: Prisma.AuthorizationPolicyCreateNestedManyWithoutTenantInput
-}
-
-export type TenantUncheckedCreateWithoutPermissionsInput = {
-  id?: string
-  name: string
-  code: string
-  isActive?: boolean
-  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  version?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutTenantInput
-  employees?: Prisma.EmployeeUncheckedCreateNestedManyWithoutTenantInput
-  positions?: Prisma.PositionUncheckedCreateNestedManyWithoutTenantInput
-  employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutTenantInput
-  users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
-  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
-  tenantModules?: Prisma.TenantModuleUncheckedCreateNestedManyWithoutTenantInput
-  policies?: Prisma.AuthorizationPolicyUncheckedCreateNestedManyWithoutTenantInput
-}
-
-export type TenantCreateOrConnectWithoutPermissionsInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutPermissionsInput, Prisma.TenantUncheckedCreateWithoutPermissionsInput>
-}
-
-export type TenantUpsertWithoutPermissionsInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutPermissionsInput, Prisma.TenantUncheckedUpdateWithoutPermissionsInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutPermissionsInput, Prisma.TenantUncheckedCreateWithoutPermissionsInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutPermissionsInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutPermissionsInput, Prisma.TenantUncheckedUpdateWithoutPermissionsInput>
-}
-
-export type TenantUpdateWithoutPermissionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  version?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organizations?: Prisma.OrganizationUpdateManyWithoutTenantNestedInput
-  employees?: Prisma.EmployeeUpdateManyWithoutTenantNestedInput
-  positions?: Prisma.PositionUpdateManyWithoutTenantNestedInput
-  employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutTenantNestedInput
-  users?: Prisma.UserUpdateManyWithoutTenantNestedInput
-  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
-  tenantModules?: Prisma.TenantModuleUpdateManyWithoutTenantNestedInput
-  policies?: Prisma.AuthorizationPolicyUpdateManyWithoutTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutPermissionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  version?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutTenantNestedInput
-  employees?: Prisma.EmployeeUncheckedUpdateManyWithoutTenantNestedInput
-  positions?: Prisma.PositionUncheckedUpdateManyWithoutTenantNestedInput
-  employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutTenantNestedInput
-  users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
-  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUncheckedUpdateManyWithoutTenantNestedInput
   policies?: Prisma.AuthorizationPolicyUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -1374,7 +1233,6 @@ export type TenantCreateWithoutPoliciesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentCreateNestedManyWithoutTenantInput
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleCreateNestedManyWithoutTenantInput
 }
 
@@ -1393,7 +1251,6 @@ export type TenantUncheckedCreateWithoutPoliciesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedCreateNestedManyWithoutTenantInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutTenantInput
   tenantModules?: Prisma.TenantModuleUncheckedCreateNestedManyWithoutTenantInput
 }
 
@@ -1428,7 +1285,6 @@ export type TenantUpdateWithoutPoliciesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUpdateManyWithoutTenantNestedInput
 }
 
@@ -1447,7 +1303,6 @@ export type TenantUncheckedUpdateWithoutPoliciesInput = {
   employeeOrganizationAssignments?: Prisma.EmployeeOrganizationAssignmentUncheckedUpdateManyWithoutTenantNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutTenantNestedInput
   tenantModules?: Prisma.TenantModuleUncheckedUpdateManyWithoutTenantNestedInput
 }
 
@@ -1463,7 +1318,6 @@ export type TenantCountOutputType = {
   employeeOrganizationAssignments: number
   users: number
   roles: number
-  permissions: number
   tenantModules: number
   policies: number
 }
@@ -1475,7 +1329,6 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   employeeOrganizationAssignments?: boolean | TenantCountOutputTypeCountEmployeeOrganizationAssignmentsArgs
   users?: boolean | TenantCountOutputTypeCountUsersArgs
   roles?: boolean | TenantCountOutputTypeCountRolesArgs
-  permissions?: boolean | TenantCountOutputTypeCountPermissionsArgs
   tenantModules?: boolean | TenantCountOutputTypeCountTenantModulesArgs
   policies?: boolean | TenantCountOutputTypeCountPoliciesArgs
 }
@@ -1535,13 +1388,6 @@ export type TenantCountOutputTypeCountRolesArgs<ExtArgs extends runtime.Types.Ex
 /**
  * TenantCountOutputType without action
  */
-export type TenantCountOutputTypeCountPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PermissionWhereInput
-}
-
-/**
- * TenantCountOutputType without action
- */
 export type TenantCountOutputTypeCountTenantModulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TenantModuleWhereInput
 }
@@ -1569,7 +1415,6 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   employeeOrganizationAssignments?: boolean | Prisma.Tenant$employeeOrganizationAssignmentsArgs<ExtArgs>
   users?: boolean | Prisma.Tenant$usersArgs<ExtArgs>
   roles?: boolean | Prisma.Tenant$rolesArgs<ExtArgs>
-  permissions?: boolean | Prisma.Tenant$permissionsArgs<ExtArgs>
   tenantModules?: boolean | Prisma.Tenant$tenantModulesArgs<ExtArgs>
   policies?: boolean | Prisma.Tenant$policiesArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
@@ -1616,7 +1461,6 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   employeeOrganizationAssignments?: boolean | Prisma.Tenant$employeeOrganizationAssignmentsArgs<ExtArgs>
   users?: boolean | Prisma.Tenant$usersArgs<ExtArgs>
   roles?: boolean | Prisma.Tenant$rolesArgs<ExtArgs>
-  permissions?: boolean | Prisma.Tenant$permissionsArgs<ExtArgs>
   tenantModules?: boolean | Prisma.Tenant$tenantModulesArgs<ExtArgs>
   policies?: boolean | Prisma.Tenant$policiesArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
@@ -1633,7 +1477,6 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     employeeOrganizationAssignments: Prisma.$EmployeeOrganizationAssignmentPayload<ExtArgs>[]
     users: Prisma.$UserPayload<ExtArgs>[]
     roles: Prisma.$RolePayload<ExtArgs>[]
-    permissions: Prisma.$PermissionPayload<ExtArgs>[]
     tenantModules: Prisma.$TenantModulePayload<ExtArgs>[]
     policies: Prisma.$AuthorizationPolicyPayload<ExtArgs>[]
   }
@@ -2046,7 +1889,6 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   employeeOrganizationAssignments<T extends Prisma.Tenant$employeeOrganizationAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$employeeOrganizationAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployeeOrganizationAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   users<T extends Prisma.Tenant$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   roles<T extends Prisma.Tenant$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  permissions<T extends Prisma.Tenant$permissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$permissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tenantModules<T extends Prisma.Tenant$tenantModulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$tenantModulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantModulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   policies<T extends Prisma.Tenant$policiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$policiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthorizationPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2620,30 +2462,6 @@ export type Tenant$rolesArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.RoleScalarFieldEnum | Prisma.RoleScalarFieldEnum[]
-}
-
-/**
- * Tenant.permissions
- */
-export type Tenant$permissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Permission
-   */
-  select?: Prisma.PermissionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Permission
-   */
-  omit?: Prisma.PermissionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PermissionInclude<ExtArgs> | null
-  where?: Prisma.PermissionWhereInput
-  orderBy?: Prisma.PermissionOrderByWithRelationInput | Prisma.PermissionOrderByWithRelationInput[]
-  cursor?: Prisma.PermissionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.PermissionScalarFieldEnum | Prisma.PermissionScalarFieldEnum[]
 }
 
 /**

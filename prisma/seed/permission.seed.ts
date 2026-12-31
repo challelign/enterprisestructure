@@ -1,6 +1,6 @@
 import { prisma } from "./prisma";
 
-export async function seedPermissions(tenantId: string) {
+export async function seedPermissions() {
   const permissions = [
     // Dashboard
     ["Dashboard Read", "dashboard.read", "dashboard", "read"],
@@ -69,6 +69,9 @@ export async function seedPermissions(tenantId: string) {
 
     // Audit
     ["Audit Read", "audit.read", "audit", "read"],
+
+    // Inspection
+    ["Inspection Approve", "inspection.approve", "inspection", "approve"],
   ];
 
   const createdPermissions = [];
@@ -78,11 +81,12 @@ export async function seedPermissions(tenantId: string) {
       where: {
         permissionKey,
       },
-
-      update: {},
-
+      update: {
+        name,
+        resource,
+        action,
+      },
       create: {
-        tenantId,
         name,
         permissionKey,
         resource,
