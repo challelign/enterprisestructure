@@ -48,7 +48,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
 
     const { id } = await context.params;
 
-    const includeUnassigned = hasPermission(
+    const includeUnassigned = await hasPermission(
       currentUser,
       Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );
@@ -83,7 +83,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
     const { id } = await context.params;
 
-    const includeUnassigned = hasPermission(
+    const includeUnassigned = await hasPermission(
       currentUser,
       Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );
@@ -121,7 +121,7 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
 
     const { id } = await context.params;
 
-    const includeUnassigned = hasPermission(
+    const includeUnassigned = await hasPermission(
       currentUser,
       Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );

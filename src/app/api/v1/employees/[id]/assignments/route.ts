@@ -27,7 +27,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
       permission: Permissions.EMPLOYEE_ASSIGNMENT_READ,
     });
 
-    const canManageUnassigned = hasPermission(
+    const canManageUnassigned = await hasPermission(
       currentUser,
       Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );
@@ -63,8 +63,13 @@ export async function POST(request: NextRequest, context: RouteContext) {
     const currentUser = await authorize(request, {
       permission: Permissions.EMPLOYEE_ASSIGNMENT_CREATE,
     });
+    //     For example, an API route can now do:
+    //     const currentUser = await authorize(request, {
+    //   permission: Permissions.EMPLOYEE_READ,
+    //   organizationId: employeeOrganizationId,
+    // });
 
-    const canManageUnassigned = hasPermission(
+    const canManageUnassigned = await hasPermission(
       currentUser,
       Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );

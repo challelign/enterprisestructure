@@ -1,14 +1,22 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "./prisma";
 
+/**
+ * 
+ * @param tenantId 
+ * @param organizationId 
+ * @returns 
+ * These sample usernames and emails are MOA-specific. Because they are globally unique,
+ *  we cannot reuse them for ARARI or another tenant.
+
+When we implement multi-tenant seed orchestration, each tenant must have its own distinct user identities.
+ */
 export async function seedRoleUsers(tenantId: string, organizationId: string) {
-  const passwordHash = await bcrypt.hash("Admin@123", 12);
+  const passwordHash = await bcrypt.hash(
+    process.env.SEED_DEFAULT_PASSWORD as string,
+    12,
+  );
 
-  //start need to remove all user organization roles and users before seeding new ones to avoid duplicates and conflicts
-  await prisma.userOrganizationRole.deleteMany();
-
-  await prisma.user.deleteMany();
-  // end of cleanup
   const createdUsers = [];
 
   const users = [
@@ -62,44 +70,45 @@ export async function seedRoleUsers(tenantId: string, organizationId: string) {
   for (const item of users) {
     const role = await prisma.role.findUnique({
       where: {
-        roleKey: item.roleKey,
+        tenantId_roleKey: {
+          tenantId,
+          roleKey: item.roleKey,
+        },
       },
     });
 
     if (!role) {
-      continue;
+      throw new Error(`Role ${item.roleKey} not found for tenant ${tenantId}`);
     }
-    /*
-    const user = await prisma.user.upsert({
+
+    const existingUser = await prisma.user.findUnique({
       where: {
-        email: item.email,
-      },
-      update: {},
-      create: {
-        tenantId,
-
         username: item.username,
-
-        email: item.email,
-
-        passwordHash,
-
-        accountStatus: "ACTIVE",
-
-        isActive: true,
       },
     });
-*/
 
+    if (existingUser && existingUser.tenantId !== tenantId) {
+      throw new Error(
+        `Username ${item.username} already belongs to another tenant.`,
+      );
+    }
+
+    const existingEmail = await prisma.user.findUnique({
+      where: {
+        email: item.email,
+      },
+    });
+
+    if (existingEmail && existingEmail.tenantId !== tenantId) {
+      throw new Error(`Email ${item.email} already belongs to another tenant.`);
+    }
     const user = await prisma.user.upsert({
       where: {
         username: item.username,
       },
-
       update: {
         email: item.email,
       },
-
       create: {
         tenantId,
         username: item.username,
@@ -109,6 +118,7 @@ export async function seedRoleUsers(tenantId: string, organizationId: string) {
         isActive: true,
       },
     });
+
     await prisma.userOrganizationRole.upsert({
       where: {
         userId_organizationId_roleId: {
@@ -117,19 +127,22 @@ export async function seedRoleUsers(tenantId: string, organizationId: string) {
           roleId: role.id,
         },
       },
-
-      update: {},
-
+      update: {
+        isActive: true,
+        isPrimary: true,
+      },
       create: {
         tenantId,
         userId: user.id,
         organizationId,
         roleId: role.id,
         isPrimary: true,
+        isActive: true,
       },
     });
 
     createdUsers.push(user);
   }
+
   return createdUsers;
 }

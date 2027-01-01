@@ -75,8 +75,6 @@ pnpm exec prisma migrate dev --name add_employee_domain_models --create-only
 <!-- Why --create-only?
 It generates the migration SQL without applying it yet. -->
 
-
-
 ## To Seed All the seed file from Prisma folder inside seed
 
 npx prisma db seed
@@ -86,3 +84,53 @@ Tenant
 ├── Region Organization
 ├── Zone Organization
 ├── Woreda Organization
+
+# npm run db-seed
+
+(Use `bun --trace-warnings ...` to show where the warning was created)
+✅ Development database cleaned.
+✅ Tenants synchronized: 4
+✅ Global permissions synchronized: 28
+
+🏢 Seeding tenant: Ministry Of Agriculture (MOA)
+✅ Organization: Head Office
+✅ Positions seeded: 3
+✅ Positions: 3
+✅ Employees seeded: 6
+✅ Employees: 6
+✅ Roles: 9
+✅ Role permissions assigned
+✅ MOA test users: 9
+🎉 Completed tenant: MOA
+
+🏢 Seeding tenant: Amhara Reginal Agricultural Research Institute (ARARI)
+✅ Organization: Head Office
+✅ Positions seeded: 3
+✅ Positions: 3
+✅ Employees seeded: 6
+✅ Employees: 6
+✅ Roles: 9
+✅ Role permissions assigned
+🎉 Completed tenant: ARARI
+
+🏢 Seeding tenant: Amhara Metal and Engineering Corporation (AMEC)
+✅ Organization: Head Office
+✅ Positions seeded: 3
+✅ Positions: 3
+✅ Employees seeded: 6
+✅ Employees: 6
+✅ Roles: 9
+✅ Role permissions assigned
+🎉 Completed tenant: AMEC
+
+🏢 Seeding tenant: Ethiopian Scholarship Agency (ETSA)
+✅ Organization: Head Office
+✅ Positions seeded: 3
+✅ Positions: 3
+✅ Employees seeded: 6
+✅ Employees: 6
+✅ Roles: 9
+✅ Role permissions assigned
+🎉 Completed tenant: ETSA
+
+🎉 Database seed completed successfully!

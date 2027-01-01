@@ -2,9 +2,16 @@ import { prisma } from "./prisma";
 
 export async function cleanupDatabase() {
   if (process.env.NODE_ENV === "production") {
-    throw new Error("Database cleanup is disabled in production");
+    throw new Error("Database cleanup is disabled in production.");
   }
-  console.log("🧹 Cleaning database...");
+
+  if (process.env.ALLOW_DATABASE_CLEANUP !== "true") {
+    throw new Error(
+      "Database cleanup blocked. Set ALLOW_DATABASE_CLEANUP=true to confirm a full development database reset.",
+    );
+  }
+
+  console.log("🧹 Cleaning development database...");
 
   // Authentication
   await prisma.userSession.deleteMany();
@@ -12,32 +19,28 @@ export async function cleanupDatabase() {
   // Audit
   await prisma.authorizationAudit.deleteMany();
 
-  // Authorization
+  // Authorization assignments
   await prisma.userOrganizationRole.deleteMany();
-
   await prisma.rolePermission.deleteMany();
 
-  // Employee domain — delete dependent records first
-  // foreign-key relationships,
+  // Employee domain
   await prisma.employeeOrganizationAssignment.deleteMany();
-
   await prisma.employee.deleteMany();
-
   await prisma.position.deleteMany();
 
-  // Core Users
+  // Core users
   await prisma.user.deleteMany();
 
-  // Authorization
+  // Tenant-specific roles
   await prisma.role.deleteMany();
 
-  await prisma.permission.deleteMany();
-
-  // Organization
+  // Organizations
   await prisma.organization.deleteMany();
 
-  // Tenant
+  // Tenants
   await prisma.tenant.deleteMany();
 
-  console.log("✅ Database cleaned");
+  // Global Permission catalog is intentionally preserved.
+
+  console.log("✅ Development database cleaned.");
 }

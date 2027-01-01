@@ -25,32 +25,27 @@ export async function seedPositions(tenantId: string) {
   const createdPositions = [];
 
   for (const item of positions) {
-    const existingPosition = await prisma.position.findFirst({
+    const position = await prisma.position.upsert({
       where: {
+        tenantId_code: {
+          tenantId,
+          code: item.code,
+        },
+      },
+      update: {
+        title: item.title,
+        description: item.description,
+        grade: item.grade,
+        isActive: true,
+        isDeleted: false,
+      },
+      create: {
         tenantId,
-        code: item.code,
+        ...item,
+        isActive: true,
+        isDeleted: false,
       },
     });
-
-    const position = existingPosition
-      ? await prisma.position.update({
-          where: { id: existingPosition.id },
-          data: {
-            title: item.title,
-            description: item.description,
-            grade: item.grade,
-            isActive: true,
-            isDeleted: false,
-          },
-        })
-      : await prisma.position.create({
-          data: {
-            tenantId,
-            ...item,
-            isActive: true,
-            isDeleted: false,
-          },
-        });
 
     createdPositions.push(position);
   }

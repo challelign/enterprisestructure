@@ -23,7 +23,6 @@ export class AuthService {
   private sessionRepo = new SessionRepository();
   private geoLocationService = new GeoLocationService();
 
-  
   private auditService = new AuditService();
   // =====================================
   // SAFE AUDIT HELPER
@@ -46,28 +45,29 @@ export class AuthService {
     const user = await this.repo.findUserByEmail(email);
     if (!user) {
       AuthLogger.loginFailed(email, "User not found");
-      await this.safeAudit({
-        tenantId: "unknown",
-        actionType: AuditActionType.LOGIN,
-        granted: false,
-        reason: "User not found",
-        ipAddress: context.ipAddress,
-        userAgent: context.userAgent,
-        metadata: {
-          email,
-        },
-      });
 
       throw new UnauthorizedError("Invalid credentials");
     }
 
     if (!user.tenant || !user.tenant.isActive) {
+      await this.safeAudit({
+        tenantId: user.tenantId,
+        userId: user.id,
+        actionType: AuditActionType.LOGIN,
+        granted: false,
+        reason: "Tenant is inactive",
+        ipAddress: context.ipAddress,
+        userAgent: context.userAgent,
+        metadata: { email },
+      });
+
       throw new UnauthorizedError("Account disabled");
     }
 
     if (!user.isActive) {
       await this.safeAudit({
-        tenantId: "unknown",
+        tenantId: user.tenantId,
+        userId: user.id,
         actionType: AuditActionType.LOGIN,
         granted: false,
         reason: "User is inactive",
@@ -82,7 +82,8 @@ export class AuthService {
 
     if (user.isDeleted) {
       await this.safeAudit({
-        tenantId: "unknown",
+        tenantId: user.tenantId,
+        userId: user.id,
         actionType: AuditActionType.LOGIN,
         granted: false,
         reason: "User is deleted",
@@ -97,7 +98,8 @@ export class AuthService {
 
     if (user.isLocked) {
       await this.safeAudit({
-        tenantId: "unknown",
+        tenantId: user.tenantId,
+        userId: user.id,
         actionType: AuditActionType.LOGIN,
         granted: false,
         reason: "User is locked",
@@ -112,7 +114,8 @@ export class AuthService {
 
     if (user.accountStatus !== AccountStatus.ACTIVE) {
       await this.safeAudit({
-        tenantId: "unknown",
+        tenantId: user.tenantId,
+        userId: user.id,
         actionType: AuditActionType.LOGIN,
         granted: false,
         reason: "Account inactive",
@@ -133,7 +136,7 @@ export class AuthService {
       AuthLogger.loginFailed(email, "Wrong password");
 
       await this.safeAudit({
-        tenantId: "unknown",
+        tenantId: user.tenantId,
         userId: user.id,
         actionType: AuditActionType.LOGIN,
         granted: false,

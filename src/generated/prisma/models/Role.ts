@@ -351,13 +351,14 @@ export type RoleOrderByWithRelationInput = {
 
 export type RoleWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  roleKey?: string
   id_tenantId?: Prisma.RoleIdTenantIdCompoundUniqueInput
+  tenantId_roleKey?: Prisma.RoleTenantIdRoleKeyCompoundUniqueInput
   AND?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
   OR?: Prisma.RoleWhereInput[]
   NOT?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
   tenantId?: Prisma.StringFilter<"Role"> | string
   name?: Prisma.StringFilter<"Role"> | string
+  roleKey?: Prisma.StringFilter<"Role"> | string
   description?: Prisma.StringNullableFilter<"Role"> | string | null
   hierarchyLevel?: Prisma.IntFilter<"Role"> | number
   inheritsFromId?: Prisma.StringNullableFilter<"Role"> | string | null
@@ -377,7 +378,7 @@ export type RoleWhereUniqueInput = Prisma.AtLeast<{
   inheritedRoles?: Prisma.RoleListRelationFilter
   permissions?: Prisma.RolePermissionListRelationFilter
   userOrganizationRoles?: Prisma.UserOrganizationRoleListRelationFilter
-}, "id" | "roleKey" | "id_tenantId">
+}, "id" | "id_tenantId" | "tenantId_roleKey">
 
 export type RoleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -604,6 +605,11 @@ export type RoleNullableScalarRelationFilter = {
 export type RoleIdTenantIdCompoundUniqueInput = {
   id: string
   tenantId: string
+}
+
+export type RoleTenantIdRoleKeyCompoundUniqueInput = {
+  tenantId: string
+  roleKey: string
 }
 
 export type RoleCountOrderByAggregateInput = {

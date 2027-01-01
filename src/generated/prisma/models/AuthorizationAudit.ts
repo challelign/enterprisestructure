@@ -337,7 +337,6 @@ export type AuthorizationAuditScalarWhereWithAggregatesInput = {
 
 export type AuthorizationAuditCreateInput = {
   id?: string
-  tenantId: string
   actionType: $Enums.AuditActionType
   resourceType?: string | null
   resourceId?: string | null
@@ -371,7 +370,6 @@ export type AuthorizationAuditUncheckedCreateInput = {
 
 export type AuthorizationAuditUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   actionType?: Prisma.EnumAuditActionTypeFieldUpdateOperationsInput | $Enums.AuditActionType
   resourceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -422,7 +420,6 @@ export type AuthorizationAuditCreateManyInput = {
 
 export type AuthorizationAuditUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   actionType?: Prisma.EnumAuditActionTypeFieldUpdateOperationsInput | $Enums.AuditActionType
   resourceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -601,7 +598,6 @@ export type EnumAuditActionTypeFieldUpdateOperationsInput = {
 
 export type AuthorizationAuditCreateWithoutOrganizationInput = {
   id?: string
-  tenantId: string
   actionType: $Enums.AuditActionType
   resourceType?: string | null
   resourceId?: string | null
@@ -617,7 +613,6 @@ export type AuthorizationAuditCreateWithoutOrganizationInput = {
 
 export type AuthorizationAuditUncheckedCreateWithoutOrganizationInput = {
   id?: string
-  tenantId: string
   userId?: string | null
   actionType: $Enums.AuditActionType
   resourceType?: string | null
@@ -679,7 +674,6 @@ export type AuthorizationAuditScalarWhereInput = {
 
 export type AuthorizationAuditCreateWithoutUserInput = {
   id?: string
-  tenantId: string
   actionType: $Enums.AuditActionType
   resourceType?: string | null
   resourceId?: string | null
@@ -695,7 +689,6 @@ export type AuthorizationAuditCreateWithoutUserInput = {
 
 export type AuthorizationAuditUncheckedCreateWithoutUserInput = {
   id?: string
-  tenantId: string
   actionType: $Enums.AuditActionType
   resourceType?: string | null
   resourceId?: string | null
@@ -737,7 +730,6 @@ export type AuthorizationAuditUpdateManyWithWhereWithoutUserInput = {
 
 export type AuthorizationAuditCreateManyOrganizationInput = {
   id?: string
-  tenantId: string
   userId?: string | null
   actionType: $Enums.AuditActionType
   resourceType?: string | null
@@ -753,7 +745,6 @@ export type AuthorizationAuditCreateManyOrganizationInput = {
 
 export type AuthorizationAuditUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   actionType?: Prisma.EnumAuditActionTypeFieldUpdateOperationsInput | $Enums.AuditActionType
   resourceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -769,7 +760,6 @@ export type AuthorizationAuditUpdateWithoutOrganizationInput = {
 
 export type AuthorizationAuditUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   actionType?: Prisma.EnumAuditActionTypeFieldUpdateOperationsInput | $Enums.AuditActionType
   resourceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -785,7 +775,6 @@ export type AuthorizationAuditUncheckedUpdateWithoutOrganizationInput = {
 
 export type AuthorizationAuditUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   actionType?: Prisma.EnumAuditActionTypeFieldUpdateOperationsInput | $Enums.AuditActionType
   resourceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -801,7 +790,6 @@ export type AuthorizationAuditUncheckedUpdateManyWithoutOrganizationInput = {
 
 export type AuthorizationAuditCreateManyUserInput = {
   id?: string
-  tenantId: string
   actionType: $Enums.AuditActionType
   resourceType?: string | null
   resourceId?: string | null
@@ -817,7 +805,6 @@ export type AuthorizationAuditCreateManyUserInput = {
 
 export type AuthorizationAuditUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   actionType?: Prisma.EnumAuditActionTypeFieldUpdateOperationsInput | $Enums.AuditActionType
   resourceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -833,7 +820,6 @@ export type AuthorizationAuditUpdateWithoutUserInput = {
 
 export type AuthorizationAuditUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   actionType?: Prisma.EnumAuditActionTypeFieldUpdateOperationsInput | $Enums.AuditActionType
   resourceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -849,7 +835,6 @@ export type AuthorizationAuditUncheckedUpdateWithoutUserInput = {
 
 export type AuthorizationAuditUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   actionType?: Prisma.EnumAuditActionTypeFieldUpdateOperationsInput | $Enums.AuditActionType
   resourceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null

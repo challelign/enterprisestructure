@@ -1,28 +1,23 @@
 import { prisma } from "./prisma";
-import {
-  ROLE_PERMISSION_MATRIX,
-} from "./permission-groups";
+import { ROLE_PERMISSION_MATRIX } from "./permission-groups";
 
-export async function seedRolePermissions(
-  tenantId: string,
-) {
-  const roles = await prisma.role.findMany();
+export async function seedRolePermissions(tenantId: string) {
+  // Only retrieve roles belonging to this tenant.
+  const roles = await prisma.role.findMany({
+    where: {
+      tenantId,
+    },
+  });
 
-  const permissions =
-    await prisma.permission.findMany();
+  // Permission catalog is global and shared.
+  const permissions = await prisma.permission.findMany();
 
   const getRole = (roleKey: string) =>
-    roles.find(
-      (r) => r.roleKey === roleKey,
-    );
+    roles.find((role) => role.roleKey === roleKey);
 
-  const getPermission = (
-    permissionKey: string,
-  ) =>
+  const getPermission = (permissionKey: string) =>
     permissions.find(
-      (p) =>
-        p.permissionKey ===
-        permissionKey,
+      (permission) => permission.permissionKey === permissionKey,
     );
 
   for (const [roleKey, permissionKeys] of Object.entries(
@@ -31,37 +26,30 @@ export async function seedRolePermissions(
     const role = getRole(roleKey);
 
     if (!role) {
-      continue;
+      throw new Error(`Role "${roleKey}" not found for tenant "${tenantId}".`);
     }
 
     for (const permissionKey of permissionKeys) {
-      const permission =
-        getPermission(
-          permissionKey,
-        );
+      const permission = getPermission(permissionKey);
 
       if (!permission) {
-        continue;
+        throw new Error(`Global permission "${permissionKey}" not found.`);
       }
 
       await prisma.rolePermission.upsert({
         where: {
           roleId_permissionId: {
             roleId: role.id,
-            permissionId:
-              permission.id,
+            permissionId: permission.id,
           },
         },
-
         update: {
           effect: "ALLOW",
         },
-
         create: {
           tenantId,
           roleId: role.id,
-          permissionId:
-            permission.id,
+          permissionId: permission.id,
           effect: "ALLOW",
         },
       });

@@ -20,7 +20,12 @@ export async function seedSecondaryOrganization(tenantId: string) {
   const code = "MOA-IT";
 
   const existing = await prisma.organization.findUnique({
-    where: { code },
+    where: {
+      tenantId_code: {
+        tenantId,
+        code,
+      },
+    },
   });
 
   const organizationId = existing?.id ?? crypto.randomUUID();
@@ -30,10 +35,6 @@ export async function seedSecondaryOrganization(tenantId: string) {
     organizationId,
     parent.id,
   );
-
-  if (existing && existing.tenantId !== tenantId) {
-    throw new Error(`Organization code ${code} belongs to another tenant.`);
-  }
 
   const data = {
     tenantId,
@@ -52,7 +53,12 @@ export async function seedSecondaryOrganization(tenantId: string) {
 
   const organization = existing
     ? await prisma.organization.update({
-        where: { id: existing.id },
+        where: {
+          id_tenantId: {
+            id: existing.id,
+            tenantId,
+          },
+        },
         data,
       })
     : await prisma.organization.create({

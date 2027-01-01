@@ -57,8 +57,13 @@ export async function GET(request: NextRequest) {
     const currentUser = await authorize(request, {
       permission: Permissions.EMPLOYEE_READ,
     });
+    //     For example, an API route can now do:
+    //     const currentUser = await authorize(request, {
+    //   permission: Permissions.EMPLOYEE_READ,
+    //   organizationId: employeeOrganizationId,
+    // });
 
-    const canManageUnassigned = hasPermission(
+    const canManageUnassigned = await hasPermission(
       currentUser,
       Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );
@@ -107,7 +112,7 @@ export async function POST(request: NextRequest) {
       data.organizationId && data.positionId,
     );
 
-    const canManageUnassigned = hasPermission(
+    const canManageUnassigned = await hasPermission(
       currentUser,
       Permissions.EMPLOYEE_MANAGE_UNASSIGNED,
     );

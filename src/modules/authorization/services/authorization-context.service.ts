@@ -2,12 +2,12 @@ import { AuthRepository } from "@/modules/auth/repositories/auth.repository";
 import { OrganizationScopeService } from "@/modules/organization/services/organization-scope.service";
 import { RoleHierarchyService } from "./role-hierarchy.service";
 import { CurrentUser } from "@/core/auth/types/current-user";
+
 export class AuthorizationContextService {
   private repo = new AuthRepository();
   private hierarchyService = new RoleHierarchyService();
   private organizationScopeService = new OrganizationScopeService();
 
-  // async build(userId: string) {
   async build(userId: string): Promise<CurrentUser | null> {
     const user = await this.repo.findUserForAuthorization(userId);
 
@@ -37,9 +37,12 @@ export class AuthorizationContextService {
     const permissionGrants = [];
 
     for (const orgRole of user.organizationRoles) {
+      const assignmentOrganizationId = orgRole.organizationId;
+
       const inheritedPermissions = await this.hierarchyService.getPermissions(
         orgRole.roleId,
         user.tenantId,
+        assignmentOrganizationId,
       );
 
       inheritedPermissions.forEach((permission) =>
@@ -49,6 +52,7 @@ export class AuthorizationContextService {
       const grants = await this.hierarchyService.getPermissionGrants(
         orgRole.roleId,
         user.tenantId,
+        assignmentOrganizationId,
       );
 
       permissionGrants.push(...grants);

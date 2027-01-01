@@ -17,8 +17,7 @@ async function main() {
   }
 
   // 1. Create missing permission records
-  const permissions = await seedPermissions(tenant.id);
-
+  const permissions = await seedPermissions();
   console.log(`✅ Permissions synchronized: ${permissions.length}`);
 
   // 2. Assign permissions according to the role matrix
